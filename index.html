@@ -2019,7 +2019,8 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
         };
         reader.readAsDataURL(file);
         
-        // Extract GPS via EXIF
+        // Extract GPS via EXIF — iOS/Android strip EXIF location from uploaded photos,
+        // so we always fall back to the device geolocation API automatically.
         if(window.EXIF){
             EXIF.getData(file, function(){
                 var lat = EXIF.getTag(this,'GPSLatitude');
@@ -2031,17 +2032,39 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
                     var lngDec = lng[0]+lng[1]/60+lng[2]/3600;
                     if(latRef==='S') latDec=-latDec;
                     if(lngRef==='W') lngDec=-lngDec;
-                    reportGPS = {lat:latDec, lng:lngDec};
-                    var gpsEl = document.getElementById('rpt-gps-info');
-                    gpsEl.innerHTML = '📍 GPS: <strong>'+latDec.toFixed(5)+', '+lngDec.toFixed(5)+'</strong>';
-                    gpsEl.classList.add('has-gps');
-                    // Also show mini-map so user can verify/correct the pin
-                    initMiniMap();
-                    setMiniMapPin(latDec, lngDec);
+                    // Validate — EXIF can produce NaN or values outside range
+                    if(isFinite(latDec) && isFinite(lngDec) && Math.abs(latDec)<=90 && Math.abs(lngDec)<=180){
+                        reportGPS = {lat:latDec, lng:lngDec};
+                        var gpsEl = document.getElementById('rpt-gps-info');
+                        gpsEl.innerHTML = '📍 GPS (foto): <strong>'+latDec.toFixed(5)+', '+lngDec.toFixed(5)+'</strong>';
+                        gpsEl.classList.add('has-gps');
+                        initMiniMap();
+                        setMiniMapPin(latDec, lngDec);
+                        return; // EXIF worked, skip device location
+                    }
+                }
+                // EXIF GPS not found or invalid (iOS strips location from uploads).
+                // Auto-request device location — better UX than waiting for button click.
+                document.getElementById('rpt-gps-info').textContent = '⏳ Obteniendo ubicación del dispositivo…';
+                document.getElementById('gps-fallback-actions').style.display = 'flex';
+                initMiniMap();
+                if(navigator.geolocation){
+                    navigator.geolocation.getCurrentPosition(
+                        function(pos){
+                            var la = pos.coords.latitude, lo = pos.coords.longitude;
+                            setMiniMapPin(la, lo);
+                            document.getElementById('btn-use-my-location').style.display = 'none';
+                        },
+                        function(err){
+                            var msg = err.code===3
+                                ? '⏱ Tiempo agotado — toca el mapa para colocar el pin.'
+                                : '⚠️ Sin GPS en la foto. Toca el mapa o usa el botón de ubicación.';
+                            document.getElementById('rpt-gps-info').textContent = msg;
+                        },
+                        {timeout: 10000, enableHighAccuracy: true}
+                    );
                 } else {
-                    document.getElementById('rpt-gps-info').textContent = '⚠️ Sin GPS en la foto — elige una opción abajo:';
-                    document.getElementById('gps-fallback-actions').style.display = 'flex';
-                    initMiniMap();
+                    document.getElementById('rpt-gps-info').textContent = '⚠️ Sin GPS en la foto — toca el mapa para ubicar.';
                 }
             });
         }
