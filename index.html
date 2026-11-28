@@ -1360,9 +1360,13 @@
     // Returns a Promise<Blob>. NOTE: Canvas strips EXIF — always extract GPS
     // from the original file BEFORE calling this.
     function resizeImage(file, maxWidth, quality) {
-        return new Promise(function(resolve) {
+        return new Promise(function(resolve, reject) {
             var img = new Image();
             var objectUrl = URL.createObjectURL(file);
+            img.onerror = function() {
+                URL.revokeObjectURL(objectUrl);
+                reject(new Error('Image failed to load'));
+            };
             img.onload = function() {
                 var scale = Math.min(1, maxWidth / img.width);
                 var canvas = document.createElement('canvas');
