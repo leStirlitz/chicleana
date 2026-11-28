@@ -662,6 +662,20 @@
             color: var(--teal-dark);
         }
 
+        /* ===== GPS Fallback panel ===== */
+        #gps-fallback-actions {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        #rpt-minmap {
+            display: none;
+            height: 200px;
+            border-radius: 8px;
+            border: 1px solid var(--gray-200);
+        }
+
         /* ===== List Item ===== */
         .report-item {
             display: flex;
@@ -1813,6 +1827,16 @@
                 <div id="rpt-gps-info" class="gps-info">
                     📍 GPS: se extraerá de la foto
                 </div>
+
+                <!-- shown when photo has no GPS or when user wants to correct -->
+                <div id="gps-fallback-actions">
+                    <button type="button" id="btn-use-my-location" class="btn btn-outline btn-sm">
+                        📍 Usar mi ubicación actual
+                    </button>
+                    <p style="margin:0; font-size:0.82rem; color:var(--gray-500); text-align:center;">— o —</p>
+                    <p style="margin:0; font-size:0.82rem; color:var(--gray-500);">👆 Toca el mapa de abajo para colocar el pin</p>
+                    <div id="rpt-minmap"></div>
+                </div>
                 
                 <button type="submit" class="btn btn-success btn-block" style="margin-top: 20px;">
                     ✅ Enviar reporte
@@ -1942,6 +1966,9 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
 
     // Photo preview + EXIF GPS
     var reportGPS = null;
+    var miniMap = null;
+    var miniMapMarker = null;
+    var miniMapInitialized = false;
     document.getElementById('rpt-photo').onchange = function(e){
         var file = e.target.files[0];
         if(!file) return;
@@ -1980,11 +2007,84 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
                     var gpsEl = document.getElementById('rpt-gps-info');
                     gpsEl.innerHTML = '📍 GPS: <strong>'+latDec.toFixed(5)+', '+lngDec.toFixed(5)+'</strong>';
                     gpsEl.classList.add('has-gps');
+                    // Also show mini-map so user can verify/correct the pin
+                    initMiniMap();
+                    setMiniMapPin(latDec, lngDec);
                 } else {
-                    document.getElementById('rpt-gps-info').textContent = '⚠️ Sin GPS en la foto — toca el mapa para ubicar';
+                    document.getElementById('rpt-gps-info').textContent = '⚠️ Sin GPS en la foto — elige una opción abajo:';
+                    document.getElementById('gps-fallback-actions').style.display = 'flex';
+                    initMiniMap();
                 }
             });
         }
+    };
+
+    // ========== MINI-MAP (GPS fallback) ==========
+
+    function initMiniMap() {
+        if (miniMapInitialized) return;
+        var container = document.getElementById('rpt-minmap');
+        if (!container) return;
+        container.style.display = 'block';
+        document.getElementById('gps-fallback-actions').style.display = 'flex';
+        miniMap = L.map('rpt-minmap', {
+            center: [36.401, -6.202],
+            zoom: 13,
+            zoomControl: true,
+            attributionControl: false
+        });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(miniMap);
+        miniMap.on('click', function(e) { setMiniMapPin(e.latlng.lat, e.latlng.lng); });
+        miniMapInitialized = true;
+        // Leaflet needs a moment after the container becomes visible
+        setTimeout(function() { miniMap.invalidateSize(); }, 150);
+    }
+
+    function setMiniMapPin(lat, lng) {
+        reportGPS = {lat: lat, lng: lng};
+        if (miniMapMarker) {
+            miniMapMarker.setLatLng([lat, lng]);
+        } else {
+            miniMapMarker = L.marker([lat, lng], {draggable: true}).addTo(miniMap);
+            miniMapMarker.on('dragend', function(e) {
+                var pos = e.target.getLatLng();
+                reportGPS = {lat: pos.lat, lng: pos.lng};
+                var gpsEl = document.getElementById('rpt-gps-info');
+                gpsEl.innerHTML = '📍 GPS: <strong>' + pos.lat.toFixed(5) + ', ' + pos.lng.toFixed(5) + '</strong>';
+                gpsEl.classList.add('has-gps');
+            });
+        }
+        miniMap.panTo([lat, lng]);
+        var gpsEl = document.getElementById('rpt-gps-info');
+        gpsEl.innerHTML = '📍 GPS: <strong>' + lat.toFixed(5) + ', ' + lng.toFixed(5) + '</strong>';
+        gpsEl.classList.add('has-gps');
+    }
+
+    document.getElementById('btn-use-my-location').onclick = function() {
+        if (!navigator.geolocation) {
+            document.getElementById('rpt-gps-info').textContent = '📵 Geolocalización no disponible en este navegador.';
+            return;
+        }
+        document.getElementById('rpt-gps-info').textContent = '⏳ Obteniendo ubicación…';
+        document.getElementById('btn-use-my-location').disabled = true;
+        navigator.geolocation.getCurrentPosition(
+            function(pos) {
+                var lat = pos.coords.latitude;
+                var lng = pos.coords.longitude;
+                initMiniMap();
+                setMiniMapPin(lat, lng);
+                document.getElementById('btn-use-my-location').style.display = 'none';
+            },
+            function(err) {
+                // Distinguish timeout from permission denial (reviewer finding)
+                var msg = err.code === 3
+                    ? '⏱ Tiempo agotado — toca el mapa para colocar el pin.'
+                    : '📵 Ubicación denegada — toca el mapa para colocar el pin.';
+                document.getElementById('rpt-gps-info').textContent = msg;
+                document.getElementById('btn-use-my-location').disabled = false;
+            },
+            {timeout: 10000, enableHighAccuracy: true}
+        );
     };
 
     // ========== PROFILE / AUTH ==========
@@ -2219,6 +2319,14 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
             document.querySelectorAll('#material-tags button').forEach(function(b){ 
                 b.classList.remove('selected');
             });
+            // Reset mini-map (reviewer finding: restore button for second submission)
+            if (miniMapMarker && miniMap) { miniMap.removeLayer(miniMapMarker); miniMapMarker = null; }
+            if (miniMap) { miniMap.remove(); miniMap = null; }
+            miniMapInitialized = false;
+            document.getElementById('gps-fallback-actions').style.display = 'none';
+            document.getElementById('rpt-minmap').style.display = 'none';
+            var locBtn = document.getElementById('btn-use-my-location');
+            if (locBtn) { locBtn.style.display = ''; locBtn.disabled = false; }
             loadReports();
         }catch(err){
             statusEl.innerHTML = '<div class="status-msg error">❌ '+escapeHtml(err.message)+'</div>';
