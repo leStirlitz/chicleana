@@ -1450,7 +1450,10 @@
     function renderMap() {
         markersLayer.clearLayers();
         reports.forEach(function(r) {
-            var marker = L.circleMarker([r.lat, r.lng], {
+            // Skip any report with missing or non-finite coordinates
+            if (!isFinite(r.lat) || !isFinite(r.lng)) return;
+            try {
+                var marker = L.circleMarker([r.lat, r.lng], {
                 radius: 14,
                 fillColor: PIN_COLORS[r.status],
                 color: '#fff',
@@ -1468,6 +1471,9 @@
 
             marker.bindPopup(popup, {maxWidth: 280});
             marker.on('mouseover', function(){ this.openPopup(); });
+            } catch(markerErr) {
+                console.warn('Could not render marker for report', r.id, markerErr);
+            }
         });
     }
     renderMap();
@@ -2165,7 +2171,8 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
                     createdAt: created ? created.getTime() : 0
                 };
             }).filter(function(r){
-                return typeof r.lat === 'number' && typeof r.lng === 'number';
+                return typeof r.lat === 'number' && isFinite(r.lat) &&
+                       typeof r.lng === 'number' && isFinite(r.lng);
             }).sort(function(a, b){
                 return b.createdAt - a.createdAt;
             });
