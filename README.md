@@ -38,6 +38,19 @@ The map shows trash reports as colored pins:
 
 Bahía de Chiclana / Salinas marshlands — saltwater channels, seagrass, and small islands between Chiclana de la Frontera and San Fernando.
 
+## How to run locally
+
+```sh
+# From the repo folder:
+python3 -m http.server 8080
+# Then open http://localhost:8080
+```
+
+On Windows:
+```sh
+python -m http.server 8080
+```
+
 ## Contributing
 
 This project is in early development. If you're a kayaker in the Bahía de Chiclana area and want to test, register an account and start reporting!
