@@ -2,5 +2,13 @@
   "name": "chicleana",
   "version": "0.1.0",
   "description": "Community waterway cleanup platform for Bahía de Chiclana",
-  "private": true
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.0"
+  }
 }
