@@ -1329,19 +1329,19 @@
     // ========== DATA ==========
     // Original reports, shown alongside the ones loaded from Firestore
     var seedReports = [
-        { id:'1', lat:36.397014, lng:-6.204619, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_111611.jpg', description:'Large rusty shipwreck partially submerged near the channel', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'2', lat:36.398215, lng:-6.198826, status:'open', trashType:'mixed_other', severity:'medium', photoUrl:'photos/20260806_112515.jpg', description:'Blue plastic tarp dumped on the marsh bank', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'3', lat:36.398832, lng:-6.199191, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_112806.jpg', description:'Abandoned rusty shipwreck partially submerged in the bay', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'4', lat:36.400144, lng:-6.200891, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_113124.jpg', description:'Abandoned sailboat hull with broken mast beached on marsh island', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'5', lat:36.401679, lng:-6.200269, status:'open', trashType:'cooler_box', severity:'medium', photoUrl:'photos/20260806_113423.jpg', description:'Styrofoam cooler box dumped on beach in protected natural area', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'6', lat:36.406486, lng:-6.196982, status:'claimed', trashType:'boat', severity:'large', photoUrl:'photos/20260806_114833.jpg', description:'Large abandoned fishing boat hull beached on shore', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'7', lat:36.406757, lng:-6.196215, status:'open', trashType:'mixed_other', severity:'small', photoUrl:'photos/20260806_115100.jpg', description:'Plastic bag or sheeting caught on marsh bank vegetation', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'8', lat:36.406808, lng:-6.195377, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_115227.jpg', description:'Decaying wooden boat skeleton on the beach', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'9', lat:36.406910, lng:-6.194998, status:'claimed', trashType:'boat', severity:'large', photoUrl:'photos/20260806_115333.jpg', description:'Abandoned boat hull on beach near old salt works ruins', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'10', lat:36.406698, lng:-6.194777, status:'cleaned', trashType:'boat', severity:'large', photoUrl:'photos/20260806_115608.jpg', description:'Large abandoned fishing boat hull - side view', reporterName:'Karoly', cleanerName:'Karoly', date:'2026-08-06' },
-        { id:'11', lat:36.407000, lng:-6.200235, status:'open', trashType:'mixed_other', severity:'medium', photoUrl:'photos/20260806_120538.jpg', description:'Black industrial barrel dumped on beach', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'12', lat:36.402522, lng:-6.212348, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_122213.jpg', description:'Abandoned cabin cruiser beached on sandbar', reporterName:'Karoly', date:'2026-08-06' },
-        { id:'13', lat:36.400114, lng:-6.210680, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_122709.jpg', description:'Abandoned boat beached near the bridge', reporterName:'Karoly', date:'2026-08-06' }
+        { id:'1', lat:36.397014, lng:-6.204619, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_111611.jpg', thumbUrl:'photos_thumb/20260806_111611.jpg', description:'Large rusty shipwreck partially submerged near the channel', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'2', lat:36.398215, lng:-6.198826, status:'open', trashType:'mixed_other', severity:'medium', photoUrl:'photos/20260806_112515.jpg', thumbUrl:'photos_thumb/20260806_112515.jpg', description:'Blue plastic tarp dumped on the marsh bank', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'3', lat:36.398832, lng:-6.199191, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_112806.jpg', thumbUrl:'photos_thumb/20260806_112806.jpg', description:'Abandoned rusty shipwreck partially submerged in the bay', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'4', lat:36.400144, lng:-6.200891, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_113124.jpg', thumbUrl:'photos_thumb/20260806_113124.jpg', description:'Abandoned sailboat hull with broken mast beached on marsh island', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'5', lat:36.401679, lng:-6.200269, status:'open', trashType:'cooler_box', severity:'medium', photoUrl:'photos/20260806_113423.jpg', thumbUrl:'photos_thumb/20260806_113423.jpg', description:'Styrofoam cooler box dumped on beach in protected natural area', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'6', lat:36.406486, lng:-6.196982, status:'claimed', trashType:'boat', severity:'large', photoUrl:'photos/20260806_114833.jpg', thumbUrl:'photos_thumb/20260806_114833.jpg', description:'Large abandoned fishing boat hull beached on shore', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'7', lat:36.406757, lng:-6.196215, status:'open', trashType:'mixed_other', severity:'small', photoUrl:'photos/20260806_115100.jpg', thumbUrl:'photos_thumb/20260806_115100.jpg', description:'Plastic bag or sheeting caught on marsh bank vegetation', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'8', lat:36.406808, lng:-6.195377, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_115227.jpg', thumbUrl:'photos_thumb/20260806_115227.jpg', description:'Decaying wooden boat skeleton on the beach', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'9', lat:36.406910, lng:-6.194998, status:'claimed', trashType:'boat', severity:'large', photoUrl:'photos/20260806_115333.jpg', thumbUrl:'photos_thumb/20260806_115333.jpg', description:'Abandoned boat hull on beach near old salt works ruins', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'10', lat:36.406698, lng:-6.194777, status:'cleaned', trashType:'boat', severity:'large', photoUrl:'photos/20260806_115608.jpg', thumbUrl:'photos_thumb/20260806_115608.jpg', description:'Large abandoned fishing boat hull - side view', reporterName:'Karoly', cleanerName:'Karoly', date:'2026-08-06' },
+        { id:'11', lat:36.407000, lng:-6.200235, status:'open', trashType:'mixed_other', severity:'medium', photoUrl:'photos/20260806_120538.jpg', thumbUrl:'photos_thumb/20260806_120538.jpg', description:'Black industrial barrel dumped on beach', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'12', lat:36.402522, lng:-6.212348, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_122213.jpg', thumbUrl:'photos_thumb/20260806_122213.jpg', description:'Abandoned cabin cruiser beached on sandbar', reporterName:'Karoly', date:'2026-08-06' },
+        { id:'13', lat:36.400114, lng:-6.210680, status:'open', trashType:'boat', severity:'large', photoUrl:'photos/20260806_122709.jpg', thumbUrl:'photos_thumb/20260806_122709.jpg', description:'Abandoned boat beached near the bridge', reporterName:'Karoly', date:'2026-08-06' }
     ];
     var reports = seedReports.slice();
 
@@ -1354,6 +1354,29 @@
     // Older Firestore reports were saved as 'spotted'; anything unknown counts as open
     function normalizeStatus(status) {
         return PIN_COLORS[status] ? status : 'open';
+    }
+
+    // Resize a File/Blob to a JPEG of maxWidth pixels at the given quality.
+    // Returns a Promise<Blob>. NOTE: Canvas strips EXIF — always extract GPS
+    // from the original file BEFORE calling this.
+    function resizeImage(file, maxWidth, quality) {
+        return new Promise(function(resolve) {
+            var img = new Image();
+            var objectUrl = URL.createObjectURL(file);
+            img.onload = function() {
+                var scale = Math.min(1, maxWidth / img.width);
+                var canvas = document.createElement('canvas');
+                canvas.width  = Math.round(img.width  * scale);
+                canvas.height = Math.round(img.height * scale);
+                var ctx = canvas.getContext('2d');
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                URL.revokeObjectURL(objectUrl);
+                canvas.toBlob(resolve, 'image/jpeg', quality);
+            };
+            img.src = objectUrl;
+        });
     }
 
     // Escape user-supplied text before putting it into innerHTML
@@ -1419,7 +1442,7 @@
             }).addTo(markersLayer);
 
             var popup = '<div class="popup-content">' +
-                '<img src="'+escapeHtml(r.photoUrl)+'" class="popup-img" onerror="this.style.display=\'none\'">' +
+                '<img src="'+escapeHtml(r.thumbUrl || r.photoUrl)+'" class="popup-img" onerror="this.style.display=\'none\'">' +
                 '<div class="popup-title">'+escapeHtml(reportTitle(r))+'</div>' +
                 '<div class="popup-meta">'+escapeHtml(r.severity)+' · '+escapeHtml(r.date)+' · '+escapeHtml(r.reporterName)+'</div>' +
                 '<span class="status-badge status-'+r.status+'">'+r.status+'</span>' +
@@ -1489,7 +1512,7 @@
         var html = '<h3 class="section-title">📋 Todos los reportes <span class="section-count">('+reports.length+')</span></h3>';
         reports.forEach(function(r){
             html += '<div class="card"><div class="report-item">' +
-                '<img src="'+escapeHtml(r.photoUrl)+'" class="report-thumb" onerror="this.style.display=\'none\'">' +
+                '<img src="'+escapeHtml(r.thumbUrl || r.photoUrl)+'" class="report-thumb" onerror="this.style.display=\'none\'">' +
                 '<div class="report-info">' +
                 '<div class="report-title">'+escapeHtml(reportTitle(r))+'</div>' +
                 '<div class="report-meta">'+escapeHtml(r.severity)+' · '+escapeHtml(r.date)+'</div></div>' +
@@ -2008,6 +2031,7 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
                     materials: data.materials || [],
                     severity: data.severity,
                     photoUrl: data.photoUrl,
+                    thumbUrl: data.thumbUrl,
                     description: data.description,
                     reporterName: data.reporterName,
                     cleanerName: data.cleanerName,
@@ -2144,11 +2168,23 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
 
         try{
             var FB = window.FB;
-            // Upload photo
+            // Upload photo — keep original as legal/GPS archive; upload thumb + display for UI
             var filename = (currentUser.displayName||'anon').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20) + '_' + Math.abs(reportGPS.lat).toFixed(4) + (reportGPS.lat>=0?'N':'S') + '-' + Math.abs(reportGPS.lng).toFixed(4) + (reportGPS.lng>=0?'E':'W') + '_' + Date.now() + '.jpg';
-            var storageRef = FB.ref(FB.storage, 'reports/before/' + filename);
-            await FB.uploadBytes(storageRef, file);
-            var photoUrl = await FB.getDownloadURL(storageRef);
+
+            var thumbBlob   = await resizeImage(file, 400,  0.75);
+            var displayBlob = await resizeImage(file, 1600, 0.80);
+
+            var base = 'reports/' + filename.replace('.jpg','');
+            var thumbRef    = FB.ref(FB.storage, base + '/thumb.jpg');
+            var displayRef  = FB.ref(FB.storage, base + '/display.jpg');
+            var originalRef = FB.ref(FB.storage, base + '/original.jpg');
+            var [tSnap, dSnap] = await Promise.all([
+                FB.uploadBytes(thumbRef,    thumbBlob),
+                FB.uploadBytes(displayRef,  displayBlob),
+                FB.uploadBytes(originalRef, file),
+            ]);
+            var thumbUrl = await FB.getDownloadURL(tSnap.ref);
+            var photoUrl = await FB.getDownloadURL(dSnap.ref);  // display version
 
             // Save to Firestore
             await FB.addDoc(FB.collection(FB.db, 'reports'), {
@@ -2157,6 +2193,7 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
                 lat: reportGPS.lat,
                 lng: reportGPS.lng,
                 photoUrl: photoUrl,
+                thumbUrl: thumbUrl,
                 photoFilename: filename,
                 photoOriginalName: file.name,
                 materials: selectedMaterials,
