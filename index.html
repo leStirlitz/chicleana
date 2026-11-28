@@ -2028,8 +2028,16 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
                 var latRef = EXIF.getTag(this,'GPSLatitudeRef')||'N';
                 var lngRef = EXIF.getTag(this,'GPSLongitudeRef')||'W';
                 if(lat && lng){
-                    var latDec = lat[0]+lat[1]/60+lat[2]/3600;
-                    var lngDec = lng[0]+lng[1]/60+lng[2]/3600;
+                    // Convert DMS to decimal — handle both float and IFDRational formats
+                    function dmsToDecimal(dms) {
+                        var parts = dms.map(function(v){
+                            if(v && typeof v === 'object' && 'numerator' in v) return v.numerator / v.denominator;
+                            return Number(v);
+                        });
+                        return parts[0] + parts[1]/60 + parts[2]/3600;
+                    }
+                    var latDec = dmsToDecimal(lat);
+                    var lngDec = dmsToDecimal(lng);
                     if(latRef==='S') latDec=-latDec;
                     if(lngRef==='W') lngDec=-lngDec;
                     // Validate — EXIF can produce NaN or values outside range
