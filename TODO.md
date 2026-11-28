@@ -52,7 +52,14 @@
 - [ ] Mission (group event) creation and tracking
 - [ ] Export: PDF, CSV, JSON
 
-### 7. Polish
+### 7. Offline / Draft Mode (PWA)
+- [ ] **Service worker + offline draft queue**: when reporting from the water with no signal, save the draft locally (photo + GPS + metadata) and auto-upload when connection is restored
+  - Store drafts in IndexedDB (survives app close)
+  - Show draft count badge on the report tab
+  - Upload queue runs on network restore (Background Sync API or periodic check)
+  - Requires PWA manifest + service worker (see Phase 4 — combine with PWA item)
+
+### 8. Polish
 - [ ] PWA manifest + service worker (offline photo capture)
 - [ ] Push notifications (your claimed report was cleaned!)
 - [ ] Multi-language (ES/EN toggle)
