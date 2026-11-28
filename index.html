@@ -1792,12 +1792,17 @@
             <form id="report-form" style="display:none;">
                 <div class="form-group">
                     <label class="form-label">Foto *</label>
-                    <div class="file-input-wrapper">
-                        <input type="file" id="rpt-photo" class="file-input" accept="image/jpeg,image/png" capture="environment">
-                        <div class="file-input-btn">
+                    <!-- Single hidden input; buttons set/remove capture before triggering it -->
+                    <input type="file" id="rpt-photo" class="file-input" accept="image/jpeg,image/png" style="display:none;">
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="file-input-btn" style="flex:1;" id="btn-camera">
                             <span class="icon">📷</span>
-                            <span>Toca para añadir foto</span>
-                        </div>
+                            <span>Cámara</span>
+                        </button>
+                        <button type="button" class="file-input-btn" style="flex:1;" id="btn-gallery">
+                            <span class="icon">🗂</span>
+                            <span>Galería / Archivo</span>
+                        </button>
                     </div>
                     <div id="rpt-preview" class="photo-preview">
                         <img id="rpt-preview-img">
@@ -1963,6 +1968,18 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
         var statusEl = document.getElementById('rpt-ai-status');
         if (statusEl) statusEl.textContent = '✅ Clasificado por IA — edita si no es correcto';
     }
+
+    // Photo input — two buttons: camera (with capture) and gallery/file (without)
+    document.getElementById('btn-camera').onclick = function() {
+        var inp = document.getElementById('rpt-photo');
+        inp.setAttribute('capture', 'environment');
+        inp.click();
+    };
+    document.getElementById('btn-gallery').onclick = function() {
+        var inp = document.getElementById('rpt-photo');
+        inp.removeAttribute('capture');
+        inp.click();
+    };
 
     // Photo preview + EXIF GPS
     var reportGPS = null;
