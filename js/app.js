@@ -3,7 +3,7 @@
 
 import { initAuthUI } from './auth-ui.js';
 import { initMap, renderPins, refreshMap } from './map-component.js';
-import { initReportForm } from './report-form.js';
+import { initReportForm, onReportViewShown } from './report-form.js';
 import { renderListView } from './list-view.js';
 import { showReportDetail } from './report-detail.js';
 import { getAllReports } from './report-service.js';
@@ -32,6 +32,11 @@ function showView(viewId) {
     // Refresh list when switching to list view
     if (viewId === 'list') {
         renderListView();
+    }
+
+    // Initialize mini-map when report view becomes active
+    if (viewId === 'report') {
+        onReportViewShown();
     }
 }
 

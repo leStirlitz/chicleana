@@ -3,11 +3,13 @@ import { extractGPS } from './gps-extractor.js';
 import { uploadPhoto, generatePhotoPath, validatePhoto } from './photo-service.js';
 import { createReport, TRASH_TYPES, SEVERITY_LEVELS } from './report-service.js';
 import { getCurrentUser } from './auth.js';
-import { enablePinPlacement, disablePinPlacement } from './map-component.js';
 import { showToast, showView } from './app.js';
 
 let selectedFile = null;
 let gpsCoords = null;
+let miniMap = null;
+let miniMapMarker = null;
+let miniMapInitialized = false;
 
 /**
  * Render the report form into the container.
@@ -28,9 +30,14 @@ export function initReportForm() {
                 </div>
 
                 <div class="form-group">
-                    <label>📍 Location</label>
-                    <div id="gps-status" style="font-size:0.85rem; color:var(--text-light);">No location yet — upload a photo with GPS or tap the map.</div>
-                    <button type="button" id="manual-gps-btn" class="btn" style="background:var(--sand); margin-top:6px; font-size:0.85rem;">📍 Place manually on map</button>
+                    <label>📍 Ubicación</label>
+                    <div id="gps-status" style="font-size:0.85rem; color:var(--text-light); margin-bottom:6px;">Sin ubicación — sube una foto con GPS o usa las opciones de abajo.</div>
+                    <div id="gps-fallback-actions" style="display:none; flex-direction:column; gap:8px; margin-top:8px;">
+                        <button type="button" id="btn-use-my-location" class="btn" style="background:var(--ocean); color:white; font-size:0.85rem;">📍 Usar mi ubicación actual</button>
+                        <p style="margin:0; font-size:0.82rem; color:var(--gray-500); text-align:center;">— o —</p>
+                        <p style="margin:0; font-size:0.82rem; color:var(--gray-500);">👆 Toca el mapa de abajo para colocar el pin</p>
+                        <div id="rpt-minmap" style="height:200px; border-radius:8px; border:1px solid var(--gray-200); display:none;"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -66,17 +73,8 @@ export function initReportForm() {
 
     document.getElementById('photo-input').addEventListener('change', handlePhotoSelected);
 
-    // Manual GPS
-    document.getElementById('manual-gps-btn').addEventListener('click', () => {
-        showView('map');
-        showToast('Tap the map to set location', 'info', 3000);
-        enablePinPlacement((coords) => {
-            gpsCoords = coords;
-            updateGPSDisplay();
-            showView('report');
-            showToast('Location set!', 'success', 2000);
-        });
-    });
+    // GPS fallback: current location button
+    document.getElementById('btn-use-my-location').addEventListener('click', handleUseMyLocation);
 
     // Submit
     document.getElementById('report-form').addEventListener('submit', handleSubmit);
@@ -107,9 +105,71 @@ async function handlePhotoSelected(e) {
     if (coords) {
         gpsCoords = coords;
         updateGPSDisplay();
+        // Show pin on mini-map so user can verify or drag to correct
+        if (!miniMapInitialized) initMiniMap();
+        setMiniMapPin(coords.lat, coords.lng);
     } else {
-        document.getElementById('gps-status').textContent = '⚠️ No GPS in photo — use manual placement.';
+        document.getElementById('gps-status').textContent = '⚠️ Sin GPS en la foto.';
+        // Show fallback controls; mini-map is initialized lazily on first interaction or when view shown
+        document.getElementById('gps-fallback-actions').style.display = 'flex';
     }
+}
+
+function initMiniMap() {
+    if (miniMapInitialized) return;
+    const container = document.getElementById('rpt-minmap');
+    if (!container) return;
+    // Show containers before initialising (Leaflet requires a visible element)
+    container.style.display = 'block';
+    document.getElementById('gps-fallback-actions').style.display = 'flex';
+    miniMap = L.map('rpt-minmap', {
+        center: [36.401, -6.202],
+        zoom: 13,
+        zoomControl: true,
+        attributionControl: false
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(miniMap);
+    miniMap.on('click', (e) => { setMiniMapPin(e.latlng.lat, e.latlng.lng); });
+    miniMapInitialized = true;
+    setTimeout(() => miniMap.invalidateSize(), 150);
+}
+
+function setMiniMapPin(lat, lng) {
+    gpsCoords = { lat, lng };
+    if (miniMapMarker) {
+        miniMapMarker.setLatLng([lat, lng]);
+    } else {
+        miniMapMarker = L.marker([lat, lng], { draggable: true }).addTo(miniMap);
+        miniMapMarker.on('dragend', (e) => {
+            const pos = e.target.getLatLng();
+            gpsCoords = { lat: pos.lat, lng: pos.lng };
+            updateGPSDisplay();
+        });
+    }
+    miniMap.panTo([lat, lng]);
+    updateGPSDisplay();
+}
+
+function handleUseMyLocation() {
+    if (!navigator.geolocation) {
+        document.getElementById('gps-status').textContent = '📵 Geolocalización no disponible en este navegador.';
+        return;
+    }
+    document.getElementById('gps-status').textContent = '⏳ Obteniendo ubicación…';
+    document.getElementById('btn-use-my-location').disabled = true;
+    navigator.geolocation.getCurrentPosition(
+        (pos) => {
+            const { latitude: lat, longitude: lng } = pos.coords;
+            if (!miniMapInitialized) initMiniMap();
+            setMiniMapPin(lat, lng);
+            document.getElementById('btn-use-my-location').style.display = 'none';
+        },
+        () => {
+            document.getElementById('gps-status').textContent = '📵 Ubicación denegada — toca el mapa para colocar el pin.';
+            document.getElementById('btn-use-my-location').disabled = false;
+        },
+        { timeout: 10000, enableHighAccuracy: true }
+    );
 }
 
 function updateGPSDisplay() {
@@ -189,7 +249,33 @@ function resetForm() {
     gpsCoords = null;
     document.getElementById('report-form').reset();
     document.getElementById('photo-preview').style.display = 'none';
-    document.getElementById('gps-status').textContent = 'No location yet — upload a photo with GPS or tap the map.';
+    // Reset mini-map
+    if (miniMapMarker && miniMap) {
+        miniMap.removeLayer(miniMapMarker);
+        miniMapMarker = null;
+    }
+    if (miniMap) {
+        miniMap.remove();
+        miniMap = null;
+    }
+    miniMapInitialized = false;
+    const fallback = document.getElementById('gps-fallback-actions');
+    if (fallback) fallback.style.display = 'none';
+    const minMapEl = document.getElementById('rpt-minmap');
+    if (minMapEl) minMapEl.style.display = 'none';
+    const gpsEl = document.getElementById('gps-status');
+    if (gpsEl) gpsEl.textContent = 'Sin ubicación — sube una foto con GPS o usa las opciones de abajo.';
+}
+
+/**
+ * Called by app.js whenever the report view becomes active.
+ * Triggers lazy mini-map initialization if the fallback controls are already visible.
+ */
+export function onReportViewShown() {
+    const fallback = document.getElementById('gps-fallback-actions');
+    if (fallback && fallback.style.display !== 'none' && !miniMapInitialized) {
+        initMiniMap();
+    }
 }
 
 function formatLabel(str) {
