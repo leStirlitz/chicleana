@@ -1489,7 +1489,12 @@
 
     navMap.onclick = function(){ 
         hideAllPanels(); 
-        navMap.classList.add('active'); 
+        navMap.classList.add('active');
+        // Re-render markers and fix size in case the map was hidden while another panel was open
+        setTimeout(function(){
+            if (window.map) window.map.invalidateSize();
+            renderMap();
+        }, 50);
     };
     
     navList.onclick = function(){ 
@@ -2168,6 +2173,7 @@ Analiza la foto y responde ÚNICAMENTE con un objeto JSON, sin texto adicional:
             refreshViews();
         }catch(err){
             console.warn('Could not load reports:', err);
+            renderMap(); // still show seed reports even if Firestore fails
         }
     }
 
