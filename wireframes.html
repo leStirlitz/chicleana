@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicleana — Wireframes: Surf / Outdoor Action</title>
+<style>
+/* ============================================================
+   CHICLEANA WIREFRAMES — Lo-fi layout only. No style guide
+   colors applied. Gray = content block. White = background.
+   Black = primary text. All annotation in blue.
+   ⚡ = requires new functionality not in current app.
+   ============================================================ */
+:root {
+  --wire-bg:      #F8F8F8;
+  --wire-surface: #FFFFFF;
+  --wire-block:   #DDDDDD;
+  --wire-block-2: #CCCCCC;
+  --wire-block-3: #BBBBBB;
+  --wire-text:    #111111;
+  --wire-label:   #555555;
+  --wire-new:     #0055CC;   /* new functionality annotation */
+  --wire-border:  #999999;
+  --wire-accent:  #333333;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Arial', sans-serif; font-size: 13px; background: var(--wire-bg); color: var(--wire-text); line-height: 1.4; }
+
+/* ---- Page layout ---- */
+.page { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+h1 { font-size: 22px; margin-bottom: 6px; }
+.subtitle { color: var(--wire-label); font-size: 13px; margin-bottom: 32px; }
+
+/* ---- Section headers ---- */
+.section { margin-bottom: 56px; }
+.section-title { font-size: 15px; font-weight: 700; border-bottom: 2px solid var(--wire-accent); padding-bottom: 6px; margin-bottom: 24px; }
+.section-desc { color: var(--wire-label); font-size: 12px; margin-bottom: 20px; max-width: 700px; line-height: 1.6; }
+
+/* ---- Screens grid ---- */
+.screens { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.screen { flex: 0 0 auto; }
+.screen-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--wire-label); margin-bottom: 8px; }
+.screen-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.screen-note  { font-size: 11px; color: var(--wire-label); margin-bottom: 12px; max-width: 320px; line-height: 1.5; }
+
+/* ---- Phone frame ---- */
+.phone {
+  width: 320px;
+  background: var(--wire-surface);
+  border: 2px solid var(--wire-accent);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.phone-status {
+  background: var(--wire-block-2);
+  padding: 6px 16px;
+  font-size: 10px;
+  color: var(--wire-label);
+  display: flex;
+  justify-content: space-between;
+}
+.phone-content { padding: 0; }
+.phone-nav {
+  display: flex;
+  border-top: 1px solid var(--wire-block);
+  background: var(--wire-surface);
+}
+.phone-nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 9px;
+  color: var(--wire-label);
+  border-top: 2px solid transparent;
+}
+.phone-nav-item.active {
+  color: var(--wire-accent);
+  font-weight: 700;
+  border-top-color: var(--wire-accent);
+}
+
+/* ---- Wire blocks ---- */
+.w-block   { background: var(--wire-block);   display: flex; align-items: center; justify-content: center; color: var(--wire-label); font-size: 11px; text-align: center; }
+.w-block-2 { background: var(--wire-block-2); display: flex; align-items: center; justify-content: center; color: var(--wire-label); font-size: 11px; text-align: center; }
+.w-block-3 { background: var(--wire-block-3); display: flex; align-items: center; justify-content: center; color: var(--wire-label); font-size: 11px; text-align: center; }
+.w-line  { background: var(--wire-block); height: 10px; margin: 4px 0; border-radius: 2px; }
+.w-line-sm { width: 60%; }
+.w-line-md { width: 80%; }
+.w-pill  { background: var(--wire-block-2); display: inline-block; border-radius: 10px; padding: 2px 8px; font-size: 10px; color: var(--wire-label); }
+.w-btn   { background: var(--wire-block-3); border: 1px solid var(--wire-border); border-radius: 3px; padding: 6px 12px; font-size: 11px; font-weight: 700; text-align: center; color: var(--wire-text); display: inline-block; cursor: default; }
+.w-btn-full { display: block; width: 100%; }
+.w-input { border: 1px solid var(--wire-block-2); border-radius: 3px; padding: 6px 10px; font-size: 11px; color: var(--wire-label); background: #fff; }
+.p { padding: 12px 16px; }
+.p-sm { padding: 8px 12px; }
+.p-xs { padding: 6px 10px; }
+.divider { height: 1px; background: var(--wire-block); margin: 0; }
+
+/* ---- Annotations ---- */
+.ann {
+  font-size: 11px;
+  color: var(--wire-new);
+  margin-top: 10px;
+  line-height: 1.6;
+  max-width: 320px;
+}
+.ann .new { font-weight: 700; }
+.ann-inline { font-size: 10px; color: var(--wire-new); display: inline; }
+
+/* ---- Flow arrows ---- */
+.flow { display: flex; gap: 0; align-items: flex-start; flex-wrap: wrap; }
+.flow-arrow { display: flex; align-items: center; padding: 20px 8px; color: var(--wire-label); font-size: 20px; align-self: center; margin-top: 32px; }
+.flow-label { font-size: 10px; color: var(--wire-label); text-align: center; margin-top: 4px; }
+
+/* ---- Callout box ---- */
+.callout { background: #EEF4FF; border: 1px solid var(--wire-new); border-radius: 4px; padding: 10px 14px; margin: 16px 0; font-size: 11px; color: var(--wire-new); line-height: 1.6; }
+.callout strong { font-size: 12px; display: block; margin-bottom: 4px; }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <h1>Chicleana — Wireframes</h1>
+  <div class="subtitle">
+    Design direction: Surf / Outdoor Action &nbsp;·&nbsp; Branch: feature/redesign-surf-outdoor &nbsp;·&nbsp; 2026-11-29<br>
+    Lo-fi layout only — no style applied. &nbsp;<span style="color:#0055CC;">⚡ Blue = new functionality required.</span>
+  </div>
+
+  <div class="callout">
+    <strong>Current app has 6 views: Map, List, Leaderboard, Report Form, About, Profile/Auth</strong>
+    These wireframes propose adding: Activity Feed, Report Detail, Claim/Collect Flow, My Stats.
+    The nav restructures around the core loop: See → Report → Claim → Clean.
+  </div>
+
+  <!-- ============================================================
+       SECTION 1 — INFORMATION ARCHITECTURE
+       ============================================================ -->
+  <div class="section">
+    <div class="section-title">1 — Information Architecture</div>
+    <div class="section-desc">
+      Proposed page structure. Current app flows are preserved; new pages fill the gaps that make
+      reporting feel incomplete (no place to see your history, no full report detail, no collect flow).
+    </div>
+
+    <div style="font-family:monospace; font-size:12px; line-height:2; background:#fff; border:1px solid #ddd; padding:20px; border-radius:4px; max-width:600px;">
+      📱 App<br>
+      ├── 🗺  <strong>Map</strong> (default) — live pins, tap → Report Detail<br>
+      ├── 📰  <strong>Feed</strong> ⚡ — activity stream, recent cleanups<br>
+      ├── 📸  <strong>Report</strong> — camera / gallery, GPS, materials<br>
+      ├── 🏆  <strong>Ranking</strong> — leaderboard + community stats<br>
+      └── 👤  <strong>Profile</strong> — my reports, my cleanups, my stats<br>
+      <br>
+      ↳ Report Detail ⚡ (from map pin or feed card)<br>
+      &nbsp;&nbsp;&nbsp;└── Claim → Collect flow ⚡<br>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <strong>Nav restructure: 5 items</strong>
+      Map / Feed⚡ / Report / Ranking / Profile — drop "About" (move to Profile settings).
+      "About" is not a destination users return to; Profile is visited repeatedly.
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION 2 — SCREEN WIREFRAMES
+       ============================================================ -->
+  <div class="section">
+    <div class="section-title">2 — Screen Wireframes</div>
+
+    <div class="flow screens">
+
+      <!-- SCREEN 1: MAP -->
+      <div class="screen">
+        <div class="screen-label">01 — Home</div>
+        <div class="screen-title">Map View</div>
+        <div class="screen-note">Default landing. Map fills screen. Stats banner at top. FAB for quick report. Tap a pin → Report Detail.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>●●● 100%</span></div>
+          <!-- Stats bar -->
+          <div style="display:flex; border-bottom:1px solid #ddd;">
+            <div class="w-block p-xs" style="flex:1; flex-direction:column; gap:2px;">
+              <div style="font-size:14px; font-weight:900;">247</div>
+              <div style="font-size:9px; color:#777;">KG CLEANED</div>
+            </div>
+            <div class="w-block p-xs" style="flex:1; flex-direction:column; gap:2px; background:#eee;">
+              <div style="font-size:14px; font-weight:900;">12</div>
+              <div style="font-size:9px; color:#777;">OPEN</div>
+            </div>
+            <div class="w-block p-xs" style="flex:1; flex-direction:column; gap:2px;">
+              <div style="font-size:14px; font-weight:900;">38</div>
+              <div style="font-size:9px; color:#777;">CLEANED</div>
+            </div>
+          </div>
+          <!-- Map area -->
+          <div class="w-block" style="height:340px; flex-direction:column; position:relative;">
+            MAP<br>(Leaflet dark tiles)
+            <!-- Mock pins -->
+            <div style="position:absolute; top:80px; left:60px; font-size:16px;">📍</div>
+            <div style="position:absolute; top:140px; left:200px; font-size:16px;">📍</div>
+            <div style="position:absolute; top:200px; left:120px; font-size:16px;">📍</div>
+            <div style="position:absolute; top:120px; left:160px; font-size:12px;">📍</div>
+            <!-- FAB -->
+            <div style="position:absolute; bottom:16px; right:16px; width:48px; height:48px; background:#333; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; color:#fff;">+</div>
+            <!-- Filter chips -->
+            <div style="position:absolute; top:12px; left:12px; display:flex; gap:6px;">
+              <div class="w-pill">ALL</div>
+              <div class="w-pill">OPEN</div>
+              <div class="w-pill">NEAR ME</div>
+            </div>
+          </div>
+          <!-- Nav -->
+          <div class="phone-nav">
+            <div class="phone-nav-item active">🗺<br>MAP</div>
+            <div class="phone-nav-item">📰<br>FEED</div>
+            <div class="phone-nav-item">📸<br>REPORT</div>
+            <div class="phone-nav-item">🏆<br>RANK</div>
+            <div class="phone-nav-item">👤<br>ME</div>
+          </div>
+        </div>
+        <div class="ann">
+          <span class="new">⚡ Stats bar</span> — currently no summary stats visible on map.<br>
+          <span class="new">⚡ Map filter chips</span> — filter by status (All / Open / Near Me).<br>
+          <span class="new">⚡ Dark tile layer</span> — switch from OSM light to dark tiles.<br>
+          <span class="new">⚡ FAB</span> — floating action button always visible for quick report.
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- SCREEN 2: MAP PIN TAP / REPORT DETAIL -->
+      <div class="screen">
+        <div class="screen-label">02 — Detail</div>
+        <div class="screen-title">Report Detail ⚡</div>
+        <div class="screen-note">Full-screen detail when tapping a map pin or feed card. Currently only a small popup exists.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>●●● 100%</span></div>
+          <!-- Back + status -->
+          <div class="p-sm" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ddd;">
+            <span style="font-size:12px;">← Back</span>
+            <span class="w-pill">OPEN</span>
+          </div>
+          <!-- Photo -->
+          <div class="w-block" style="height:180px;">PHOTO (full width)</div>
+          <!-- Details -->
+          <div class="p">
+            <div style="font-size:15px; font-weight:700; margin-bottom:4px;">Abandoned vessel · Large</div>
+            <div style="font-size:11px; color:#777; margin-bottom:12px;">36.4064°N 6.1969°W · Aug 06 · Karoly</div>
+            <!-- Material tags -->
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+              <div class="w-pill">WOOD</div>
+              <div class="w-pill">METAL</div>
+            </div>
+            <div style="font-size:11px; color:#555; margin-bottom:16px; line-height:1.6;">
+              Fishing hull beached on north canal bank. Been there at least two seasons. Accessible by kayak at high tide.
+            </div>
+            <!-- Timeline -->
+            <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:6px;">Timeline</div>
+            <div style="font-size:11px; color:#555; border-left:2px solid #ddd; padding-left:10px; display:flex; flex-direction:column; gap:4px;">
+              <div>📸 Aug 06 — Spotted by Karoly</div>
+              <div style="color:#aaa;">No cleaner yet</div>
+            </div>
+          </div>
+          <!-- CTA -->
+          <div style="padding:12px 16px; border-top:1px solid #ddd;">
+            <div class="w-btn w-btn-full" style="font-size:13px;">⟳ CLAIM THIS CLEANUP</div>
+          </div>
+          <!-- Nav -->
+          <div class="phone-nav">
+            <div class="phone-nav-item active">🗺<br>MAP</div>
+            <div class="phone-nav-item">📰<br>FEED</div>
+            <div class="phone-nav-item">📸<br>REPORT</div>
+            <div class="phone-nav-item">🏆<br>RANK</div>
+            <div class="phone-nav-item">👤<br>ME</div>
+          </div>
+        </div>
+        <div class="ann">
+          <span class="new">⚡ New screen</span> — currently only a Leaflet popup (no full detail view).<br>
+          <span class="new">⚡ Timeline</span> — spotted → claimed → cleaned history per report.<br>
+          <span class="new">⚡ CLAIM CTA</span> — primary action on this screen.
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- SCREEN 3: CLAIM / COLLECT FLOW -->
+      <div class="screen">
+        <div class="screen-label">03 — Claim</div>
+        <div class="screen-title">Claim & Collect ⚡</div>
+        <div class="screen-note">After claiming: user goes clean it, then returns to log the cleanup. Two-step flow. Currently only a button exists with no follow-through.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>●●● 100%</span></div>
+          <div class="p-sm" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ddd;">
+            <span style="font-size:12px;">← Back</span>
+            <span class="w-pill">CLAIMED</span>
+          </div>
+          <div class="p">
+            <div style="font-size:14px; font-weight:700; margin-bottom:4px;">Log your cleanup</div>
+            <div style="font-size:11px; color:#777; margin-bottom:16px;">Abandoned vessel · Canal Norte</div>
+            <!-- After photo -->
+            <div class="w-block" style="height:100px; margin-bottom:12px;">AFTER PHOTO *</div>
+            <!-- Weight -->
+            <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:4px;">Estimated weight</div>
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <div class="w-block p-xs" style="flex:1;">&lt;5 kg</div>
+              <div class="w-block-3 p-xs" style="flex:1; border:1px solid #333;">5–50 kg</div>
+              <div class="w-block p-xs" style="flex:1;">&gt;50 kg</div>
+            </div>
+            <!-- Materials collected -->
+            <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:4px;">Materials collected</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+              <div class="w-pill" style="background:#ccc;">WOOD ✓</div>
+              <div class="w-pill" style="background:#ccc;">METAL ✓</div>
+              <div class="w-pill">PLASTIC</div>
+            </div>
+            <!-- Helpers -->
+            <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:4px;">⚡ People involved</div>
+            <div class="w-input" style="margin-bottom:12px;">1 person (just me)</div>
+            <!-- Notes -->
+            <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:4px;">Notes</div>
+            <div class="w-input" style="height:50px;"></div>
+          </div>
+          <div style="padding:12px 16px; border-top:1px solid #ddd;">
+            <div class="w-btn w-btn-full" style="font-size:13px;">✓ MARK AS CLEANED</div>
+          </div>
+          <div class="phone-nav">
+            <div class="phone-nav-item">🗺<br>MAP</div>
+            <div class="phone-nav-item">📰<br>FEED</div>
+            <div class="phone-nav-item">📸<br>REPORT</div>
+            <div class="phone-nav-item">🏆<br>RANK</div>
+            <div class="phone-nav-item">👤<br>ME</div>
+          </div>
+        </div>
+        <div class="ann">
+          <span class="new">⚡ Entirely new flow</span> — claim → collect form → mark cleaned.<br>
+          <span class="new">⚡ After photo</span> — required proof of cleanup.<br>
+          <span class="new">⚡ Weight picker</span> — feeds leaderboard "kg cleaned" stat.<br>
+          <span class="new">⚡ People count</span> — team cleanups, feeds community stats.
+        </div>
+      </div>
+
+    </div><!-- end flow row 1 -->
+
+    <div style="height:40px;"></div>
+
+    <div class="flow screens">
+
+      <!-- SCREEN 4: REPORT FORM -->
+      <div class="screen">
+        <div class="screen-label">04 — Report</div>
+        <div class="screen-title">Report Form (existing)</div>
+        <div class="screen-note">Mostly exists. Needs: dark styling, severity selector more prominent, GPS auto-flow already fixed.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>●●● 100%</span></div>
+          <div class="p-sm" style="font-size:13px; font-weight:700; border-bottom:1px solid #ddd;">📸 Report Trash</div>
+          <div class="p" style="overflow-y:auto; max-height:460px; display:flex; flex-direction:column; gap:12px;">
+            <!-- Photo buttons -->
+            <div>
+              <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:6px;">Photo *</div>
+              <div style="display:flex; gap:8px;">
+                <div class="w-btn" style="flex:1; font-size:11px;">📷 CAMERA</div>
+                <div class="w-btn" style="flex:1; font-size:11px;">🗂 GALLERY</div>
+              </div>
+            </div>
+            <!-- GPS -->
+            <div>
+              <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:4px;">📍 GPS</div>
+              <div class="w-block p-xs" style="font-size:11px; justify-content:flex-start;">Auto-extracted from photo</div>
+            </div>
+            <!-- Severity ⚡ -->
+            <div>
+              <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:4px;">Severity * <span class="ann-inline">⚡ redesign</span></div>
+              <div style="display:flex; gap:6px;">
+                <div class="w-block p-xs" style="flex:1; flex-direction:column; font-size:10px;">🟢<br>SMALL</div>
+                <div class="w-block-3 p-xs" style="flex:1; flex-direction:column; font-size:10px; border:2px solid #333;">🟡<br>MEDIUM</div>
+                <div class="w-block p-xs" style="flex:1; flex-direction:column; font-size:10px;">🔴<br>LARGE</div>
+              </div>
+            </div>
+            <!-- Materials -->
+            <div>
+              <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:4px;">Materials *</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <div class="w-pill" style="background:#bbb; color:#222;">PLASTIC ✓</div>
+                <div class="w-pill">METAL</div>
+                <div class="w-pill">WOOD</div>
+                <div class="w-pill">STYROFOAM</div>
+                <div class="w-pill">MIXED</div>
+              </div>
+            </div>
+            <!-- Description -->
+            <div>
+              <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#777; margin-bottom:4px;">Description</div>
+              <div class="w-input" style="height:60px;"></div>
+            </div>
+            <div class="w-btn w-btn-full" style="font-size:13px;">▶ SUBMIT REPORT</div>
+          </div>
+          <div class="phone-nav">
+            <div class="phone-nav-item">🗺<br>MAP</div>
+            <div class="phone-nav-item">📰<br>FEED</div>
+            <div class="phone-nav-item active">📸<br>REPORT</div>
+            <div class="phone-nav-item">🏆<br>RANK</div>
+            <div class="phone-nav-item">👤<br>ME</div>
+          </div>
+        </div>
+        <div class="ann">
+          Mostly exists. Improvements needed:<br>
+          <span class="new">⚡ Severity as card selector</span> (not a text dropdown).<br>
+          Current GPS fix already in app (auto-geolocation fallback ✓).
+        </div>
+      </div>
+
+      <div class="flow-arrow" style="margin-top:0;"></div>
+
+      <!-- SCREEN 5: ACTIVITY FEED -->
+      <div class="screen">
+        <div class="screen-label">05 — Feed ⚡</div>
+        <div class="screen-title">Activity Feed</div>
+        <div class="screen-note">New screen. Strava-style recent activity. Shows what the community has been doing. Drives return visits and social motivation.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>●●● 100%</span></div>
+          <div class="p-sm" style="font-size:13px; font-weight:700; border-bottom:1px solid #ddd; display:flex; justify-content:space-between;">
+            <span>FEED</span>
+            <span style="font-size:11px; color:#777; font-weight:400;">THIS WEEK</span>
+          </div>
+          <!-- Feed items -->
+          <div style="display:flex; flex-direction:column;">
+            <!-- Item 1 -->
+            <div class="p-sm" style="border-bottom:1px solid #eee; display:flex; gap:10px;">
+              <div class="w-block" style="width:40px; height:40px; border-radius:50%; flex-shrink:0; font-size:9px;">AVT</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;"><strong>Karoly</strong> cleaned a large vessel</div>
+                <div style="font-size:10px; color:#777;">Canal Norte · 2h ago · <strong style="color:#333;">~50 kg</strong></div>
+                <div class="w-block" style="height:60px; margin-top:6px; font-size:9px;">BEFORE / AFTER PHOTOS</div>
+              </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="p-sm" style="border-bottom:1px solid #eee; display:flex; gap:10px;">
+              <div class="w-block" style="width:40px; height:40px; border-radius:50%; flex-shrink:0; font-size:9px;">AVT</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;"><strong>María</strong> reported new trash</div>
+                <div style="font-size:10px; color:#777;">Salinas · 5h ago · Medium · Plastic</div>
+                <div class="w-block" style="height:40px; margin-top:6px; font-size:9px;">PHOTO</div>
+              </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="p-sm" style="border-bottom:1px solid #eee; display:flex; gap:10px;">
+              <div class="w-block" style="width:40px; height:40px; border-radius:50%; flex-shrink:0; font-size:9px;">AVT</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;"><strong>Javi + Ana</strong> claimed a cleanup</div>
+                <div style="font-size:10px; color:#777;">Puente Viejo · 1 day ago</div>
+              </div>
+            </div>
+            <!-- Weekly stat -->
+            <div class="p-sm" style="background:#f0f0f0; text-align:center;">
+              <div style="font-size:18px; font-weight:900;">247 kg</div>
+              <div style="font-size:10px; color:#777; text-transform:uppercase; letter-spacing:0.08em;">cleaned this week · 8 volunteers</div>
+            </div>
+          </div>
+          <div class="phone-nav">
+            <div class="phone-nav-item">🗺<br>MAP</div>
+            <div class="phone-nav-item active">📰<br>FEED</div>
+            <div class="phone-nav-item">📸<br>REPORT</div>
+            <div class="phone-nav-item">🏆<br>RANK</div>
+            <div class="phone-nav-item">👤<br>ME</div>
+          </div>
+        </div>
+        <div class="ann">
+          <span class="new">⚡ Entirely new screen.</span><br>
+          Requires: Firestore `cleanups` collection (after photo, weight, timestamp).<br>
+          Weekly summary computed from cleanup data.<br>
+          Before/after photo comparison on feed card.
+        </div>
+      </div>
+
+      <div class="flow-arrow" style="margin-top:0;"></div>
+
+      <!-- SCREEN 6: PROFILE / MY STATS -->
+      <div class="screen">
+        <div class="screen-label">06 — Profile</div>
+        <div class="screen-title">My Profile (expanded)</div>
+        <div class="screen-note">Auth exists. Needs: personal stats, my reports tab, my cleanups tab. The existing profile only shows login/logout.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>●●● 100%</span></div>
+          <!-- Header -->
+          <div style="padding:16px; background:#eee; text-align:center;">
+            <div class="w-block" style="width:56px; height:56px; border-radius:50%; margin:0 auto 8px; font-size:10px;">PHOTO</div>
+            <div style="font-size:14px; font-weight:700;">Karoly</div>
+            <div style="font-size:11px; color:#777;">Member since Aug 2026</div>
+          </div>
+          <!-- Stats row -->
+          <div style="display:flex; border-bottom:1px solid #ddd;">
+            <div style="flex:1; text-align:center; padding:10px 4px; border-right:1px solid #ddd;">
+              <div style="font-size:18px; font-weight:900;">12</div>
+              <div style="font-size:9px; color:#777; text-transform:uppercase;">SPOTTED</div>
+            </div>
+            <div style="flex:1; text-align:center; padding:10px 4px; border-right:1px solid #ddd;">
+              <div style="font-size:18px; font-weight:900;">8</div>
+              <div style="font-size:9px; color:#777; text-transform:uppercase;">CLEANED</div>
+            </div>
+            <div style="flex:1; text-align:center; padding:10px 4px;">
+              <div style="font-size:18px; font-weight:900;">~85kg</div>
+              <div style="font-size:9px; color:#777; text-transform:uppercase;">REMOVED</div>
+            </div>
+          </div>
+          <!-- Tabs -->
+          <div style="display:flex; border-bottom:1px solid #ddd;">
+            <div style="flex:1; text-align:center; padding:8px; font-size:11px; font-weight:700; border-bottom:2px solid #333;">MY REPORTS</div>
+            <div style="flex:1; text-align:center; padding:8px; font-size:11px; color:#777;">MY CLEANUPS</div>
+          </div>
+          <!-- Report list -->
+          <div style="display:flex; flex-direction:column; gap:0;">
+            <div class="p-sm" style="display:flex; gap:10px; border-bottom:1px solid #eee;">
+              <div class="w-block" style="width:50px; height:40px; flex-shrink:0; font-size:9px;">IMG</div>
+              <div>
+                <div style="font-size:11px; font-weight:700;">Vessel · Canal Norte</div>
+                <div style="font-size:10px; color:#777;">CLEANED · Aug 06</div>
+              </div>
+            </div>
+            <div class="p-sm" style="display:flex; gap:10px; border-bottom:1px solid #eee;">
+              <div class="w-block" style="width:50px; height:40px; flex-shrink:0; font-size:9px;">IMG</div>
+              <div>
+                <div style="font-size:11px; font-weight:700;">Barrel · Salinas</div>
+                <div style="font-size:10px; color:#777;">OPEN · Aug 06</div>
+              </div>
+            </div>
+            <div class="p-sm" style="font-size:11px; color:#777; text-align:center;">+ 10 more</div>
+          </div>
+          <div class="phone-nav">
+            <div class="phone-nav-item">🗺<br>MAP</div>
+            <div class="phone-nav-item">📰<br>FEED</div>
+            <div class="phone-nav-item">📸<br>REPORT</div>
+            <div class="phone-nav-item">🏆<br>RANK</div>
+            <div class="phone-nav-item active">👤<br>ME</div>
+          </div>
+        </div>
+        <div class="ann">
+          <span class="new">⚡ Stats row</span> — spotted / cleaned / kg removed per user.<br>
+          <span class="new">⚡ My Reports + My Cleanups tabs</span> — personal history.<br>
+          Kg removed requires the cleanup collection (from Collect flow).
+        </div>
+      </div>
+
+    </div><!-- end flow row 2 -->
+
+    <div style="height:40px;"></div>
+
+    <!-- SCREEN 7: LEADERBOARD -->
+    <div class="screen">
+      <div class="section-title" style="margin-top:0;">Leaderboard (existing, enhanced)</div>
+      <div class="section-desc">The current leaderboard exists but is based on report count only. With the Collect flow, we can add kg cleaned as a stat. Big numbers, Strava energy.</div>
+      <div class="screens">
+        <div class="screen">
+          <div class="phone" style="width:360px;">
+            <div class="phone-status"><span>9:41</span><span>●●● 100%</span></div>
+            <div class="p-sm" style="font-size:13px; font-weight:700; border-bottom:1px solid #ddd; display:flex; justify-content:space-between;">
+              <span>RANKING</span>
+              <span style="font-size:11px; color:#777; font-weight:400;">THIS MONTH ▾</span>
+            </div>
+            <!-- Summary stats -->
+            <div style="display:flex; padding:12px 16px; gap:12px; border-bottom:1px solid #ddd; background:#f5f5f5;">
+              <div style="flex:1; text-align:center;">
+                <div style="font-size:22px; font-weight:900;">247</div>
+                <div style="font-size:9px; text-transform:uppercase; color:#777; letter-spacing:0.08em;">kg removed</div>
+              </div>
+              <div style="flex:1; text-align:center;">
+                <div style="font-size:22px; font-weight:900;">38</div>
+                <div style="font-size:9px; text-transform:uppercase; color:#777; letter-spacing:0.08em;">cleanups</div>
+              </div>
+              <div style="flex:1; text-align:center;">
+                <div style="font-size:22px; font-weight:900;">14</div>
+                <div style="font-size:9px; text-transform:uppercase; color:#777; letter-spacing:0.08em;">volunteers</div>
+              </div>
+            </div>
+            <!-- Podium -->
+            <div style="display:flex; padding:16px; gap:8px; align-items:flex-end; border-bottom:1px solid #ddd; justify-content:center;">
+              <div style="text-align:center; flex:1;">
+                <div class="w-block" style="height:48px; margin:0 auto 4px; width:48px; border-radius:50%; font-size:9px;">2nd</div>
+                <div style="font-size:10px; font-weight:700;">María</div>
+                <div style="font-size:10px; color:#777;">62 kg</div>
+              </div>
+              <div style="text-align:center; flex:1;">
+                <div class="w-block-3" style="height:56px; margin:0 auto 4px; width:56px; border-radius:50%; font-size:9px; border:2px solid #333;">1st</div>
+                <div style="font-size:11px; font-weight:700;">Karoly</div>
+                <div style="font-size:11px; color:#333; font-weight:700;">85 kg</div>
+              </div>
+              <div style="text-align:center; flex:1;">
+                <div class="w-block" style="height:40px; margin:0 auto 4px; width:40px; border-radius:50%; font-size:9px;">3rd</div>
+                <div style="font-size:10px; font-weight:700;">Javi</div>
+                <div style="font-size:10px; color:#777;">48 kg</div>
+              </div>
+            </div>
+            <!-- List -->
+            <div style="display:flex; flex-direction:column;">
+              <div style="display:flex; padding:8px 16px; border-bottom:1px solid #eee; align-items:center; gap:10px;">
+                <div style="font-size:13px; font-weight:900; width:20px; color:#aaa;">4</div>
+                <div class="w-block" style="width:32px; height:32px; border-radius:50%; font-size:8px;">AVT</div>
+                <div style="flex:1; font-size:12px; font-weight:700;">Ana</div>
+                <div style="font-size:11px;">32 kg<br><span style="font-size:9px; color:#777;">5 cleanups</span></div>
+              </div>
+              <div style="display:flex; padding:8px 16px; border-bottom:1px solid #eee; align-items:center; gap:10px;">
+                <div style="font-size:13px; font-weight:900; width:20px; color:#aaa;">5</div>
+                <div class="w-block" style="width:32px; height:32px; border-radius:50%; font-size:8px;">AVT</div>
+                <div style="flex:1; font-size:12px; font-weight:700;">Pedro</div>
+                <div style="font-size:11px;">28 kg<br><span style="font-size:9px; color:#777;">4 cleanups</span></div>
+              </div>
+              <div style="padding:10px 16px; background:#f0f8f0; border-top:2px solid #ddd; display:flex; align-items:center; gap:10px;">
+                <div style="font-size:13px; font-weight:900; width:20px;">#3</div>
+                <div class="w-block-2" style="width:32px; height:32px; border-radius:50%; font-size:8px;">YOU</div>
+                <div style="flex:1; font-size:12px; font-weight:700;">Karoly</div>
+                <div style="font-size:11px; font-weight:700;">85 kg</div>
+              </div>
+            </div>
+            <div class="phone-nav">
+              <div class="phone-nav-item">🗺<br>MAP</div>
+              <div class="phone-nav-item">📰<br>FEED</div>
+              <div class="phone-nav-item">📸<br>REPORT</div>
+              <div class="phone-nav-item active">🏆<br>RANK</div>
+              <div class="phone-nav-item">👤<br>ME</div>
+            </div>
+          </div>
+          <div class="ann">
+            Exists. Improvements needed:<br>
+            <span class="new">⚡ Rank by kg cleaned</span> (not just report count) — needs Collect flow data.<br>
+            <span class="new">⚡ Time filter</span> (this week / month / all time).<br>
+            <span class="new">⚡ "Your position" sticky row</span> at bottom.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end section 2 -->
+
+  <!-- ============================================================
+       SECTION 3 — NEW FUNCTIONALITY SUMMARY
+       ============================================================ -->
+  <div class="section">
+    <div class="section-title">3 — New Functionality Required ⚡</div>
+    <div class="section-desc">These features are exposed by the wireframes and not in the current app. Priority order for implementation.</div>
+
+    <table style="width:100%; max-width:800px; border-collapse:collapse; font-size:12px;">
+      <thead>
+        <tr style="background:#eee; text-align:left;">
+          <th style="padding:8px 12px; border:1px solid #ddd;">Priority</th>
+          <th style="padding:8px 12px; border:1px solid #ddd;">Feature</th>
+          <th style="padding:8px 12px; border:1px solid #ddd;">Where needed</th>
+          <th style="padding:8px 12px; border:1px solid #ddd;">Backend change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P1</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Report Detail screen (full page)</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Map tap, feed card</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">No — data already exists</td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P1</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Claim → Collect flow (after photo + weight)</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Report Detail → Collect form</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Yes — new <code>cleanups</code> collection</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P1</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Dark map tile layer</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Map view</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">No — change Leaflet tile URL</td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P2</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Activity Feed screen</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">New nav item</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Yes — query reports + cleanups sorted by time</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P2</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Stats bar on Map (kg, open, cleaned)</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Map view top</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">No — aggregate query on existing data</td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P2</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Map filter chips (All / Open / Near me)</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Map view</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">No — filter existing markers client-side</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P3</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Profile: My Reports + My Cleanups tabs</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Profile screen</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Partial — needs cleanups collection</td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P3</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Leaderboard: rank by kg cleaned + time filter</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Leaderboard</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Yes — needs cleanups collection</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; border:1px solid #ddd; font-weight:700;">P3</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Report timeline (spotted → claimed → cleaned)</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Report Detail</td>
+          <td style="padding:8px 12px; border:1px solid #ddd;">Partial — link cleanups to reports</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================
+       SECTION 4 — USER JOURNEY
+       ============================================================ -->
+  <div class="section">
+    <div class="section-title">4 — Core User Journey</div>
+    <div style="font-family:monospace; font-size:12px; line-height:2.2; background:#fff; border:1px solid #ddd; padding:20px; border-radius:4px; max-width:700px;">
+      <strong>Spotter journey:</strong><br>
+      Opens app → sees map + stats bar → taps FAB or nav Report<br>
+      → takes/picks photo → GPS auto-extracted → picks materials + severity<br>
+      → submits → pin appears on map → seen in Feed by community<br>
+      <br>
+      <strong>Cleaner journey:</strong><br>
+      Opens Feed or Map → sees open report near them<br>
+      → taps → Report Detail → taps "CLAIM" → goes to location<br>
+      → returns to app → opens their claimed report → taps "LOG CLEANUP"<br>
+      → uploads after photo + weight → marks cleaned<br>
+      → stat added to their Profile + Leaderboard<br>
+      <br>
+      <strong>Community journey:</strong><br>
+      Opens Feed → sees recent activity → stats banner motivates<br>
+      → checks Leaderboard → sees their rank → competes
+    </div>
+  </div>
+
+  <div style="border-top:1px solid #ddd; padding-top:16px; font-size:11px; color:#777; padding-bottom:32px;">
+    CHICLEANA · WIREFRAMES · SURF/OUTDOOR ACTION · feature/redesign-surf-outdoor · 2026-11-29<br>
+    Next step: apply Surf/Outdoor style guide to these layouts → build wireframes.html into the real UI.
+  </div>
+
+</div>
+</body>
+</html>
