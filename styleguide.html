@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicleana — Style Guide: Mediterranean Nature Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;500;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   CHICLEANA — STYLE GUIDE: MEDITERRANEAN NATURE JOURNAL
+
+   Direction: Naturalist's field sketchbook meets Andalusian
+   coastal living. Warm, earthy, unhurried. The kind of design
+   the Consejería de Medio Ambiente would put up at a reserve
+   entrance — except it's on your phone while you're paddling.
+   ============================================================ */
+
+:root {
+  /* --- COLOR PALETTE --- */
+
+  /* Warm cream — sun-bleached paper, not sterile white */
+  --cream:          #FAF6EE;
+  --cream-2:        #F2EBD9;
+  --cream-3:        #E8DDC8;
+
+  /* Earth — primary text, like ink on handmade paper */
+  --earth:          #2C2416;
+  --earth-mid:      #5C4D38;
+  --earth-light:    #9A8A72;
+
+  /* Sand — secondary surfaces, Bahía beach */
+  --sand:           #D4BA8A;
+  --sand-light:     #E8D5B0;
+
+  /* Terracotta — primary brand, Andalusian tile */
+  --terra:          #B85A28;
+  --terra-mid:      #D4703A;
+  --terra-light:    #ECA070;
+
+  /* Saltmarsh — deep natural green, the marismas themselves */
+  --marsh:          #3D5C32;
+  --marsh-mid:      #557A45;
+  --marsh-light:    #80A86A;
+
+  /* Sage — muted, secondary green, dried herbs */
+  --sage:           #8A9E7E;
+  --sage-light:     #B4C8A8;
+
+  /* Agua — Mediterranean water, shallow bay */
+  --agua:           #4A82A0;
+  --agua-mid:       #6BA0BC;
+  --agua-light:     #A0C8DC;
+
+  /* Rust — danger / open status */
+  --rust:           #A83C1A;
+  --rust-light:     #E87850;
+
+  /* --- TYPOGRAPHY SCALE --- */
+  --font-serif:  'Lora', Georgia, serif;           /* headings, pull quotes */
+  --font-sans:   'Nunito', system-ui, sans-serif;  /* body, UI text */
+  --font-hand:   'Caveat', cursive;                /* annotation, labels */
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-md:   1.125rem;
+  --text-lg:   1.4rem;
+  --text-xl:   1.9rem;
+  --text-2xl:  2.8rem;
+
+  /* --- SPACING --- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  36px;
+  --space-7:  56px;
+  --space-8:  72px;
+
+  /* --- BORDERS --- */
+  --border-thin:   1px solid var(--cream-3);
+  --border-mid:    1px solid var(--sand);
+  --border-warm:   1px solid var(--sand-light);
+  --border-accent: 2px solid var(--terra);
+
+  /* --- RADIUS --- */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-pill: 999px;
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--earth);
+  background: var(--cream);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   STYLE GUIDE LAYOUT
+   ============================================================ */
+.sg-page { max-width: 980px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
+
+.sg-header {
+  border-bottom: var(--border-mid);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+.sg-eyebrow {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--terra-mid);
+  margin-bottom: var(--space-2);
+}
+.sg-header h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--earth);
+  line-height: 1.1;
+  margin-bottom: var(--space-3);
+}
+.sg-header .sg-subtitle {
+  font-size: var(--text-sm);
+  color: var(--earth-mid);
+  margin-top: var(--space-1);
+}
+.sg-section { margin-bottom: var(--space-7); }
+.sg-section-title {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--terra);
+  letter-spacing: 0.02em;
+  border-bottom: var(--border-warm);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+.sg-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+.sg-col { flex: 1; min-width: 180px; }
+
+/* ============================================================
+   01 — COLORS
+   ============================================================ */
+.color-swatch {
+  height: 56px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-2);
+  border: var(--border-thin);
+}
+.color-label { font-size: var(--text-xs); color: var(--earth-mid); }
+.color-name { font-weight: 700; display: block; color: var(--earth); }
+
+/* ============================================================
+   02 — TYPOGRAPHY
+   ============================================================ */
+.type-specimen {
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-thin);
+}
+.type-label {
+  font-size: var(--text-xs);
+  color: var(--earth-light);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.t-display   { font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 700; line-height: 1.1; }
+.t-heading   { font-family: var(--font-serif); font-size: var(--text-xl);  font-weight: 600; line-height: 1.2; }
+.t-subhead   { font-family: var(--font-serif); font-size: var(--text-lg);  font-weight: 600; font-style: italic; color: var(--earth-mid); }
+.t-body      { font-family: var(--font-sans);  font-size: var(--text-base); line-height: 1.65; }
+.t-secondary { font-family: var(--font-sans);  font-size: var(--text-sm);  color: var(--earth-mid); }
+.t-label     { font-family: var(--font-sans);  font-size: var(--text-xs);  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--earth-mid); }
+.t-handnote  { font-family: var(--font-hand);  font-size: 1.1rem; color: var(--terra-mid); }
+.t-coords    { font-family: var(--font-sans);  font-size: var(--text-xs);  color: var(--earth-light); }
+
+/* ============================================================
+   03 — BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* Primary — Reportar / main CTA */
+.btn-primary {
+  background: var(--terra);
+  color: #fff;
+  border-color: var(--terra);
+}
+.btn-primary:hover { background: var(--terra-mid); border-color: var(--terra-mid); }
+
+/* Nature — Reclamar / secondary CTA */
+.btn-nature {
+  background: var(--marsh);
+  color: #fff;
+  border-color: var(--marsh);
+}
+.btn-nature:hover { background: var(--marsh-mid); }
+
+/* Clean — Limpiado / confirm */
+.btn-clean {
+  background: var(--agua);
+  color: #fff;
+  border-color: var(--agua);
+}
+
+/* Outline — secondary actions */
+.btn-outline {
+  background: transparent;
+  color: var(--earth);
+  border-color: var(--sand);
+}
+.btn-outline:hover { background: var(--cream-2); border-color: var(--sand); }
+
+/* Ghost — tertiary */
+.btn-ghost {
+  background: transparent;
+  color: var(--earth-light);
+  border-color: transparent;
+}
+.btn-ghost:hover { color: var(--earth); }
+
+/* Sizes */
+.btn-sm { font-size: var(--text-xs); padding: 5px var(--space-4); }
+.btn-lg { font-size: var(--text-md); padding: var(--space-3) var(--space-6); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* ============================================================
+   04 — STATUS BADGES
+   ============================================================ */
+.badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+.badge-open    { background: rgba(168, 60, 26, 0.12); color: var(--rust); }
+.badge-claimed { background: rgba(61, 92, 50, 0.12); color: var(--marsh); }
+.badge-cleaned { background: rgba(74, 130, 160, 0.14); color: var(--agua); }
+
+/* ============================================================
+   05 — FORMS
+   ============================================================ */
+.field-group { margin-bottom: var(--space-5); }
+.field-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--earth);
+  margin-bottom: var(--space-2);
+}
+.field-input {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--earth);
+  background: #fff;
+  border: var(--border-mid);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-input:focus {
+  border-color: var(--terra-mid);
+  box-shadow: 0 0 0 3px rgba(184, 90, 40, 0.14);
+}
+.field-input::placeholder { color: var(--earth-light); }
+textarea.field-input { resize: vertical; min-height: 90px; }
+select.field-input { cursor: pointer; }
+
+.field-hint {
+  font-size: var(--text-xs);
+  color: var(--earth-light);
+  margin-top: var(--space-1);
+}
+.field-error {
+  font-size: var(--text-xs);
+  color: var(--rust);
+  font-weight: 600;
+  margin-top: var(--space-1);
+}
+
+/* Material tags */
+.tag-btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--sand);
+  background: transparent;
+  color: var(--earth-mid);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.tag-btn.selected,
+.tag-btn:hover {
+  background: var(--marsh);
+  border-color: var(--marsh);
+  color: #fff;
+}
+
+/* ============================================================
+   06 — MAP PINS
+   ============================================================ */
+.pin-row { display: flex; gap: var(--space-6); align-items: flex-end; }
+.pin-demo { text-align: center; }
+.pin-label { font-family: var(--font-hand); font-size: 0.9rem; color: var(--earth-mid); margin-top: var(--space-2); display: block; }
+
+.pin {
+  width: 36px; height: 36px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2.5px solid rgba(255,255,255,0.7);
+  display: inline-block;
+  box-shadow: 1px 2px 8px rgba(0,0,0,0.18);
+}
+.pin-open    { background: var(--rust); }
+.pin-claimed { background: var(--marsh-mid); }
+.pin-cleaned { background: var(--agua-mid); }
+
+/* ============================================================
+   07 — CARDS / CONTAINERS
+   ============================================================ */
+.card {
+  background: #fff;
+  border: var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.07);
+}
+.card-eyebrow {
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  color: var(--terra-mid);
+  margin-bottom: var(--space-1);
+}
+
+/* ============================================================
+   08 — REPORT CARD (COMPONENT)
+   ============================================================ */
+.report-card {
+  background: #fff;
+  border: var(--border-warm);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(44, 36, 22, 0.09);
+  max-width: 320px;
+}
+.report-card-img-placeholder {
+  width: 100%; height: 170px;
+  background: linear-gradient(160deg, var(--cream-3) 0%, var(--sand-light) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+}
+.report-card-body { padding: var(--space-5); }
+.report-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-1);
+}
+.report-card-type {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--text-md);
+}
+.report-card-note {
+  font-family: var(--font-hand);
+  font-size: 0.9rem;
+  color: var(--earth-light);
+  margin-bottom: var(--space-3);
+}
+.report-card-desc {
+  font-size: var(--text-sm);
+  color: var(--earth-mid);
+  margin-bottom: var(--space-4);
+  line-height: 1.6;
+}
+.report-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-3);
+  border-top: var(--border-thin);
+}
+.report-card-reporter {
+  font-size: var(--text-xs);
+  color: var(--earth-light);
+}
+
+/* ============================================================
+   09 — NAV BAR (COMPONENT)
+   ============================================================ */
+.navbar {
+  background: var(--marsh);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+}
+.navbar-brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.navbar-tagline {
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+}
+.navbar-nav { display: flex; gap: var(--space-5); }
+.navbar-link {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+.navbar-link.active, .navbar-link:hover {
+  color: #fff;
+  border-bottom-color: var(--terra-light);
+}
+
+/* ============================================================
+   10 — POPUP (COMPONENT)
+   ============================================================ */
+.popup {
+  background: #fff;
+  border: var(--border-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 24px rgba(44, 36, 22, 0.14);
+  max-width: 280px;
+  overflow: hidden;
+}
+.popup-img-placeholder {
+  height: 120px;
+  background: linear-gradient(160deg, var(--cream-3) 0%, var(--sand-light) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+}
+.popup-body { padding: var(--space-4); }
+.popup-eyebrow {
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  color: var(--terra-mid);
+  margin-bottom: var(--space-1);
+}
+.popup-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--text-md);
+  margin-bottom: var(--space-2);
+}
+.popup-meta { font-size: var(--text-xs); color: var(--earth-light); margin-bottom: var(--space-3); }
+.popup-actions { display: flex; gap: var(--space-2); align-items: center; }
+
+/* ============================================================
+   GUIDE PAGE HELPERS
+   ============================================================ */
+.sg-note {
+  font-size: var(--text-xs);
+  color: var(--earth-mid);
+  background: var(--cream-2);
+  border-left: 3px solid var(--sand);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.65;
+}
+.sg-divider { height: 1px; background: var(--cream-3); margin: var(--space-7) 0; }
+
+/* Nature illustration accent */
+.nature-accent {
+  font-size: 2rem;
+  opacity: 0.3;
+  user-select: none;
+}
+
+</style>
+</head>
+<body>
+<div class="sg-page">
+
+  <!-- HEADER -->
+  <header class="sg-header">
+    <div class="sg-eyebrow">Chicleana · Guía de estilo</div>
+    <h1>Mediterranean Nature Journal</h1>
+    <p class="sg-subtitle">Design direction 02 of 03 — Naturalist's sketchbook meets Andalusian coastal app</p>
+    <p class="t-secondary" style="margin-top:16px; max-width:600px; line-height:1.7;">
+      Warm, earthy, unhurried. The kind of design the Consejería de Medio Ambiente would put up at a
+      nature reserve entrance — except it's on your phone while you're paddling the marismas.
+      Lora serif for headings gives it the naturalist journal quality; Nunito keeps the UI clean and readable.
+    </p>
+  </header>
+
+  <!-- 01 COLORS -->
+  <section class="sg-section">
+    <h2 class="sg-section-title">01 · Paleta de colores</h2>
+    <div class="sg-row">
+      <div class="sg-col">
+        <div class="color-swatch" style="background:var(--cream)"></div>
+        <div class="color-label"><span class="color-name">Cream</span>#FAF6EE — base background</div>
+      </div>
+      <div class="sg-col">
+        <div class="color-swatch" style="background:var(--earth)"></div>
+        <div class="color-label"><span class="color-name">Earth</span>#2C2416 — primary text</div>
+      </div>
+      <div class="sg-col">
+        <div class="color-swatch" style="background:var(--terra)"></div>
+        <div class="color-label"><span class="color-name">Terracotta</span>#B85A28 — brand, CTAs</div>
+      </div>
+      <div class="sg-col">
+        <div class="color-swatch" style="background:var(--marsh)"></div>
+        <div class="color-label"><span class="color-name">Saltmarsh</span>#3D5C32 — nav, nature</div>
+      </div>
+      <div class="sg-col">
+        <div class="color-swatch" style="background:var(--agua)"></div>
+        <div class="color-label"><span class="color-name">Agua</span>#4A82A0 — CLEANED / water</div>
+      </div>
+      <div class="sg-col">
+        <div class="color-swatch" style="background:var(--sand-light)"></div>
+        <div class="color-label"><span class="color-name">Sand</span>#E8D5B0 — secondary surfaces</div>
+      </div>
+    </div>
+    <div class="sg-note">
+      Colors drawn from the Bahía itself: the warm sand flats, the dark saltmarsh vegetation, the terracotta
+      of Cádiz rooftops, the shallow turquoise of the bay at low tide. No pure blacks or whites in the main UI.
+    </div>
+  </section>
+
+  <!-- 02 TYPOGRAPHY -->
+  <section class="sg-section">
+    <h2 class="sg-section-title">02 · Tipografía</h2>
+    <div class="type-specimen">
+      <span class="type-label">Display — Lora 700, serif — for heroes and feature headings</span>
+      <div class="t-display">Limpia tu Bahía</div>
+    </div>
+    <div class="type-specimen">
+      <span class="type-label">Heading — Lora 600, serif — section and page titles</span>
+      <div class="t-heading">Reportes activos en la marisma</div>
+    </div>
+    <div class="type-specimen">
+      <span class="type-label">Subheading — Lora 600 italic — supporting context</span>
+      <div class="t-subhead">3 embarcaciones abandonadas en el canal norte</div>
+    </div>
+    <div class="type-specimen">
+      <span class="type-label">Body — Nunito 400, 1rem, 1.65 leading</span>
+      <div class="t-body">Casco de madera en estado de descomposición parcialmente sumergido en la canal, cerca del puente antiguo. Lleva al menos dos años en la misma posición y es visible desde la orilla.</div>
+    </div>
+    <div class="type-specimen">
+      <span class="type-label">Secondary / meta — Nunito 400, 0.875rem, earth-mid</span>
+      <div class="t-secondary">Reportado por Karoly · 28 nov 2026 · 3 confirmaciones</div>
+    </div>
+    <div class="type-specimen">
+      <span class="type-label">Handnote — Caveat 400 — annotations, hand-drawn labels, GPS hints</span>
+      <div class="t-handnote">📍 36.3802°N  6.2206°W — toca para corregir</div>
+    </div>
+    <div class="type-specimen" style="border:none; margin:0;">
+      <span class="type-label">Label — Nunito 700, uppercase, 0.08em tracking</span>
+      <div class="t-label">Plástico · Metal · Madera · Mixto</div>
+    </div>
+  </section>
+
+  <!-- 03 BUTTONS -->
+  <section class="sg-section">
+    <h2 class="sg-section-title">03 · Botones</h2>
+    <div class="sg-row" style="margin-bottom:20px; align-items:center; flex-wrap:wrap; gap:12px;">
+      <button class="btn btn-primary">🗺 Reportar basura</button>
+      <button class="btn btn-nature">🧹 Reclamar limpieza</button>
+      <button class="btn btn-clean">✓ Marcar limpio</button>
+      <button class="btn btn-outline">← Volver</button>
+      <button class="btn btn-ghost">··· Opciones</button>
+    </div>
+    <div class="sg-row" style="align-items:center; flex-wrap:wrap; gap:12px;">
+      <button class="btn btn-primary btn-sm">Reportar</button>
+      <button class="btn btn-primary">Reportar basura</button>
+      <button class="btn btn-primary btn-lg">📸 Enviar reporte</button>
+      <button class="btn btn-primary" disabled>Enviando…</button>
+    </div>
+    <div class="sg-note">
+      Pill shape (border-radius: 999px) — organic, friendly, no sharp edges. Nunito weight 700 gives
+      buttons enough authority without feeling harsh. Use terracotta for primary CTAs, saltmarsh green
+      for community/nature actions, agua blue for confirmation of cleanup.
+    </div>
+  </section>
+
+  <!-- 04 STATUS BADGES -->
+  <section class="sg-section">
+    <h2 class="sg-section-title">04 · Estado del reporte</h2>
+    <div class="sg-row" style="align-items:center; gap:16px;">
+      <span class="badge badge-open">Abierto</span>
+      <span class="badge badge-claimed">Reclamado</span>
+      <span class="badge badge-cleaned">Limpiado</span>
+    </div>
+    <div style="margin-top:16px;">
+      <span class="t-handnote" style="font-size:0.9rem; color:var(--earth-light);">
+        → badges in Spanish, not English — this is a local community tool
+      </span>
+    </div>
+    <div class="sg-note">
+      Soft filled badges, pill shape. Lowercase (not all-caps) — warmer, more conversational.
+      Spanish labels throughout: Abierto / Reclamado / Limpiado.
+    </div>
+  </section>
+
+  <!-- 05 FORMS -->
+  <section class="sg-section">
+    <h2 class="sg-section-title">05 · Formularios</h2>
+    <div style="max-width:480px;">
+      <div class="field-group">
+        <label class="field-label">📍 Coordenadas GPS</label>
+        <input class="field-input" type="text" value="36.3802°N  6.2206°W">
+        <div class="field-hint" style="font-family:'Caveat',cursive; font-size:0.95rem; color:var(--terra-mid);">
+          Extraído de la foto — toca el mapa si no es correcto
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">¿Qué encontraste?</label>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <button type="button" class="tag-btn selected">Plástico</button>
+          <button type="button" class="tag-btn">Metal</button>
+          <button type="button" class="tag-btn">Madera</button>
+          <button type="button" class="tag-btn">Poliespán</button>
+          <button type="button" class="tag-btn selected">Embarcación</button>
+          <button type="button" class="tag-btn">Mixto</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Cuéntanos más (opcional)</label>
+        <textarea class="field-input" placeholder="¿Es accesible en kayak? ¿Lleva mucho tiempo? ¿Hay más residuos cerca?"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Email</label>
+        <input class="field-input" type="email" placeholder="tu@email.com" style="border-color:var(--rust);">
+        <div class="field-error">Por favor introduce un email válido</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 MAP PINS -->
+  <section class="sg-section">
+    <h2 class="sg-section-title">06 · Marcadores del mapa</h2>
+    <div class="pin-row">
+      <div class="pin-demo"><div class="pin pin-open"></div><span class="pin-label">Abierto</span></div>
+      <div class="pin-demo"><div class="pin pin-claimed"></div><span class="pin-label">Reclamado</span></div>
+      <div class="pin-demo"><div class="pin pin-cleaned"></div><span class="pin-label">Limpiado</span></div>
+    </div>
+    <div class="sg-note">
+      Same teardrop pin shape as direction 01 — it's a universal map language.
+      Colors are softer: earthy rust, marsh green, agua blue — not the stark traffic-light intensity
+      of the Field Ops version. They should feel like they belong on a natural landscape.
+    </div>
+  </section>
+
+  <div class="sg-divider"></div>
+
+  <!-- 07 COMPONENTS -->
+  <section class="sg-section">
+    <h2 class="sg-section-title">07 · Componentes</h2>
+
+    <!-- Navbar -->
+    <div style="margin-bottom: var(--space-6);">
+      <div class="t-label" style="margin-bottom:var(--space-3);">Barra de navegación</div>
+      <div class="navbar" style="border-radius:var(--radius-md);">
+        <div>
+          <div class="navbar-brand">🛶 Chicleana</div>
+          <div class="navbar-tagline">Bahía de Chiclana</div>
+        </div>
+        <nav class="navbar-nav">
+          <a class="navbar-link active" href="#">Mapa</a>
+          <a class="navbar-link" href="#">Lista</a>
+          <a class="navbar-link" href="#">Reportar</a>
+          <a class="navbar-link" href="#">Ranking</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Report Card + Popup -->
+    <div class="sg-row">
+      <div class="sg-col" style="min-width:280px; max-width:340px;">
+        <div class="t-label" style="margin-bottom:var(--space-3);">Tarjeta de reporte</div>
+        <div class="report-card">
+          <div class="report-card-img-placeholder">⚓</div>
+          <div class="report-card-body">
+            <div class="report-card-top">
+              <span class="report-card-type">Embarcación grande</span>
+              <span class="badge badge-open">Abierto</span>
+            </div>
+            <div class="report-card-note">📍 36.4064°N  6.1969°W  ·  Severidad: grande</div>
+            <div class="report-card-desc">Casco de pesca varado en la orilla norte de la canal. Visible desde el puente.</div>
+            <div class="report-card-footer">
+              <span class="report-card-reporter">Karoly · 06 ago 2026</span>
+              <button class="btn btn-nature btn-sm">🧹 Reclamar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-col" style="min-width:240px; max-width:300px;">
+        <div class="t-label" style="margin-bottom:var(--space-3);">Popup del marcador</div>
+        <div class="popup">
+          <div class="popup-img-placeholder">🛶</div>
+          <div class="popup-body">
+            <div class="popup-eyebrow">Embarcación abandonada</div>
+            <div class="popup-title">Canal norte, orilla derecha</div>
+            <div class="popup-meta">Grande · 06 ago 2026 · Karoly<br>36.4064°N  6.1969°W</div>
+            <div class="popup-actions">
+              <span class="badge badge-open">Abierto</span>
+              <button class="btn btn-nature btn-sm">🧹 Reclamar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sg-divider"></div>
+
+  <!-- LAYOUT PRINCIPLES -->
+  <section class="sg-section">
+    <h2 class="sg-section-title">08 · Principios de diseño</h2>
+    <div class="sg-row">
+      <div class="sg-col">
+        <div class="t-label" style="margin-bottom:8px;">Espacio</div>
+        <p class="t-body" style="font-size:0.9rem;">Generous breathing room. Nature is not cramped. Minimum 24px between sections. Cards are not dense data tables — they're dispatches from the field.</p>
+      </div>
+      <div class="sg-col">
+        <div class="t-label" style="margin-bottom:8px;">Warmth</div>
+        <p class="t-body" style="font-size:0.9rem;">No pure white, no pure black. The base is cream, the text is earth-brown. The app should feel as natural as the landscape it's documenting.</p>
+      </div>
+      <div class="sg-col">
+        <div class="t-label" style="margin-bottom:8px;">Language</div>
+        <p class="t-body" style="font-size:0.9rem;">Spanish throughout. Labels like "Abierto / Reclamado / Limpiado". The community is local — the app should sound like a neighbour, not a startup.</p>
+      </div>
+      <div class="sg-col">
+        <div class="t-label" style="margin-bottom:8px;">Layers</div>
+        <p class="t-body" style="font-size:0.9rem;">Lora serif gives authority to headings; Nunito keeps body copy readable; Caveat adds the handwritten naturalist feel to GPS hints and annotations. Three layers, three personalities.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sg-divider"></div>
+  <footer style="font-size:var(--text-xs); color:var(--earth-light); padding-bottom:var(--space-7);">
+    <span class="t-handnote" style="font-size:0.9rem;">Chicleana · Mediterranean Nature Journal · feature/redesign-nature-journal · 2026-11-29</span>
+  </footer>
+
+</div>
+</body>
+</html>
