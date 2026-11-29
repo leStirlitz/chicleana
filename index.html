@@ -880,6 +880,135 @@
         /* ===== PANEL CONTENT ===== */
         .panel-content { padding: 16px; }
 
+        /* ===== WEIGHT PICKER ===== */
+        .weight-picker {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .weight-card {
+            background: var(--dark-2);
+            border: 1px solid var(--dark-4);
+            border-radius: 4px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+        .weight-icon { font-size: 1.1rem; }
+        .weight-label {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--white);
+        }
+        .weight-card.selected {
+            border-color: var(--teal);
+            background: rgba(0,200,180,0.08);
+        }
+        .weight-card:hover { border-color: var(--stone); }
+
+        /* ===== PEOPLE STEPPER ===== */
+        .people-stepper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .stepper-btn {
+            width: 36px; height: 36px;
+            border-radius: 4px;
+            border: 1px solid var(--dark-4);
+            background: var(--dark-3);
+            color: var(--white);
+            font-size: 1.2rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: border-color 0.1s;
+        }
+        .stepper-btn:hover { border-color: var(--teal); color: var(--teal); }
+        .stepper-val {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--white);
+            min-width: 24px;
+            text-align: center;
+        }
+
+        /* ===== COLLECT SUMMARY ===== */
+        .collect-summary {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            background: var(--dark-2);
+            border: 1px solid var(--dark-4);
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+        .collect-summary-thumb {
+            width: 56px; height: 56px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--dark-3);
+        }
+        .collect-summary-info { flex: 1; min-width: 0; }
+        .collect-summary-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 2px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .collect-summary-coords {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--stone-light);
+        }
+
+        /* ===== COLLECT SUCCESS STATE ===== */
+        .collect-success {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 24px;
+            gap: 16px;
+        }
+        .collect-success-icon {
+            font-size: 4rem;
+            line-height: 1;
+        }
+        .collect-success-title {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            color: var(--teal);
+            letter-spacing: 0.04em;
+        }
+        .collect-success-points {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+            background: rgba(0,200,180,0.12);
+            border: 1px solid var(--teal);
+            border-radius: 4px;
+            padding: 6px 16px;
+        }
+
         /* ===== RESPONSIVE ===== */
         @media (min-width: 640px) {
             .welcome-inner { max-width: 480px; }
@@ -1097,6 +1226,18 @@
                 <div id="detail-timeline" class="timeline"></div>
             </div>
             <button id="detail-cta" class="btn btn-danger btn-full">⟳ CLAIM THIS CLEANUP</button>
+        </div>
+    </div>
+
+    <!-- ===== COLLECT panel ===== -->
+    <div id="panel-collect" class="panel hidden">
+        <div class="panel-header">
+            <button class="back-btn" onclick="closeCollectPanel()">← BACK</button>
+            <span style="font-family:var(--font-display);font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:0.08em;">LOG CLEANUP</span>
+            <span class="status-badge status-claimed">CLAIMED</span>
+        </div>
+        <div id="collect-body" class="panel-content">
+            <!-- Dynamically populated by openCollectPanel() -->
         </div>
     </div>
 
@@ -1338,7 +1479,36 @@
             cta.className  = 'btn btn-danger btn-full';
             cta.textContent = '⟳ CLAIM THIS CLEANUP';
             cta.style.display = '';
-            cta.onclick = function(){ alert('Próximamente: Reclamar limpieza'); };
+            cta.onclick = async function(){
+                if (!currentUser) {
+                    alert('Inicia sesión para reclamar');
+                    return;
+                }
+                var FB = window.FB;
+                // Update local state immediately
+                var localIdx = reports.findIndex(function(x){ return x.id === r.id; });
+                if (localIdx !== -1) {
+                    reports[localIdx].status = 'claimed';
+                    reports[localIdx].cleanerId = currentUser.uid;
+                    reports[localIdx].cleanerName = currentUser.displayName || 'Anonymous';
+                }
+                r.status = 'claimed';
+                r.cleanerId = currentUser.uid;
+                r.cleanerName = currentUser.displayName || 'Anonymous';
+                renderMap();
+                // Try to persist to Firestore (may fail for seed reports)
+                try {
+                    await FB.updateDoc(FB.doc(FB.db, 'reports', r.id), {
+                        status: 'claimed',
+                        cleanerId: currentUser.uid,
+                        cleanerName: currentUser.displayName || 'Anonymous',
+                        claimedAt: FB.serverTimestamp()
+                    });
+                } catch(err) {
+                    console.warn('Could not persist claim to Firestore (seed report?):', err.message);
+                }
+                openCollectPanel(r);
+            };
         } else if (r.status === 'claimed') {
             cta.className  = 'btn btn-ghost btn-full';
             cta.textContent = '⏳ CLAIMED — CLEANUP IN PROGRESS';
@@ -1357,6 +1527,265 @@
 
     function closeDetailPanel() {
         showPanel('panel-map');
+    }
+
+    // ========== COLLECT PANEL ==========
+    var collectReport = null;
+    var collectAfterFile = null;
+    var collectWeightBucket = null;
+    var collectPeopleCount = 1;
+    var collectMaterials = [];
+
+    function openCollectPanel(r) {
+        collectReport = r;
+        collectAfterFile = null;
+        collectWeightBucket = null;
+        collectPeopleCount = 1;
+        collectMaterials = r.materials ? r.materials.slice() : [];
+
+        var coordsText = (r.lat && r.lng)
+            ? Number(r.lat).toFixed(5) + ', ' + Number(r.lng).toFixed(5)
+            : '';
+
+        var html = '';
+
+        // Report summary
+        html += '<div class="collect-summary">';
+        if (r.thumbUrl || r.photoUrl) {
+            html += '<img src="' + escapeHtml(r.thumbUrl || r.photoUrl) + '" class="collect-summary-thumb" alt="Report photo" onerror="this.style.display=\'none\'">';
+        } else {
+            html += '<div class="collect-summary-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🗑</div>';
+        }
+        html += '<div class="collect-summary-info">';
+        html += '<div class="collect-summary-title">' + escapeHtml(reportTitle(r).toUpperCase()) + '</div>';
+        if (coordsText) html += '<div class="collect-summary-coords">📍 ' + escapeHtml(coordsText) + '</div>';
+        html += '</div></div>';
+
+        // After photo
+        html += '<div class="form-group">';
+        html += '<label class="form-label">Foto del después *</label>';
+        html += '<input type="file" id="collect-photo" accept="image/jpeg,image/png" style="display:none;">';
+        html += '<div style="display:flex;gap:8px;">';
+        html += '<button type="button" class="file-input-btn" style="flex:1;" id="collect-btn-camera"><span class="icon">📷</span><span>Cámara</span></button>';
+        html += '<button type="button" class="file-input-btn" style="flex:1;" id="collect-btn-gallery"><span class="icon">🗂</span><span>Galería</span></button>';
+        html += '</div>';
+        html += '<div id="collect-preview" class="photo-preview"><img id="collect-preview-img" alt="After preview"></div>';
+        html += '</div>';
+
+        // Weight picker
+        html += '<div class="form-group">';
+        html += '<label class="form-label">Peso estimado *</label>';
+        html += '<div class="weight-picker">';
+        html += '<button type="button" class="weight-card" data-weight="small" onclick="selectWeight(\'small\', this)"><span class="weight-icon">🪣</span><span class="weight-label">&lt; 5 kg</span></button>';
+        html += '<button type="button" class="weight-card" data-weight="medium" onclick="selectWeight(\'medium\', this)"><span class="weight-icon">🛶</span><span class="weight-label">5–50 kg</span></button>';
+        html += '<button type="button" class="weight-card" data-weight="large" onclick="selectWeight(\'large\', this)"><span class="weight-icon">🚢</span><span class="weight-label">&gt; 50 kg</span></button>';
+        html += '</div></div>';
+
+        // People stepper
+        html += '<div class="form-group">';
+        html += '<label class="form-label">Personas implicadas</label>';
+        html += '<div class="people-stepper">';
+        html += '<button type="button" class="stepper-btn" onclick="adjustPeople(-1)">−</button>';
+        html += '<span class="stepper-val" id="collect-people-val">1</span>';
+        html += '<button type="button" class="stepper-btn" onclick="adjustPeople(1)">+</button>';
+        html += '</div></div>';
+
+        // Materials
+        html += '<div class="form-group">';
+        html += '<label class="form-label">Materiales recogidos</label>';
+        html += '<div class="tag-grid" id="collect-material-tags"></div>';
+        html += '</div>';
+
+        // Notes
+        html += '<div class="form-group">';
+        html += '<label class="form-label">Notas</label>';
+        html += '<textarea id="collect-notes" class="form-textarea" rows="3" placeholder="¿Algo que destacar?"></textarea>';
+        html += '</div>';
+
+        // Status msg
+        html += '<div id="collect-status"></div>';
+
+        // Submit CTA
+        html += '<button type="button" id="collect-submit-btn" class="btn btn-primary btn-full" style="margin-top:8px;opacity:0.5;cursor:default;" disabled onclick="submitCleanup()">✓ MARK AS CLEANED</button>';
+
+        document.getElementById('collect-body').innerHTML = html;
+
+        // Wire photo buttons
+        document.getElementById('collect-btn-camera').onclick = function(){
+            var inp = document.getElementById('collect-photo');
+            inp.setAttribute('capture', 'environment');
+            inp.click();
+        };
+        document.getElementById('collect-btn-gallery').onclick = function(){
+            var inp = document.getElementById('collect-photo');
+            inp.removeAttribute('capture');
+            inp.click();
+        };
+        document.getElementById('collect-photo').onchange = function(e){
+            var file = e.target.files[0];
+            if (!file) return;
+            collectAfterFile = file;
+            var reader = new FileReader();
+            reader.onload = function(ev){
+                document.getElementById('collect-preview-img').src = ev.target.result;
+                document.getElementById('collect-preview').classList.add('active');
+            };
+            reader.readAsDataURL(file);
+            updateCollectCTA();
+        };
+
+        // Build material chips pre-checked from report
+        var tagContainer = document.getElementById('collect-material-tags');
+        MATERIALS.forEach(function(m){
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tag-btn' + (collectMaterials.includes(m) ? ' selected' : '');
+            btn.textContent = m;
+            btn.onclick = function(){
+                if (collectMaterials.includes(m)) {
+                    collectMaterials = collectMaterials.filter(function(x){ return x !== m; });
+                    btn.classList.remove('selected');
+                } else {
+                    collectMaterials.push(m);
+                    btn.classList.add('selected');
+                }
+            };
+            tagContainer.appendChild(btn);
+        });
+
+        showPanel('panel-collect');
+        // Keep MAP nav active (collect is a sub-view of map, like detail)
+        var mapNavBtn = document.querySelector('[data-panel="panel-map"]');
+        if (mapNavBtn) mapNavBtn.classList.add('active');
+    }
+
+    function closeCollectPanel() {
+        showPanel('panel-map');
+        collectReport = null;
+        collectAfterFile = null;
+        collectWeightBucket = null;
+        collectPeopleCount = 1;
+        collectMaterials = [];
+    }
+
+    function selectWeight(bucket, el) {
+        collectWeightBucket = bucket;
+        document.querySelectorAll('.weight-card').forEach(function(c){ c.classList.remove('selected'); });
+        if (el) el.classList.add('selected');
+        updateCollectCTA();
+    }
+
+    function adjustPeople(delta) {
+        collectPeopleCount = Math.max(1, collectPeopleCount + delta);
+        var el = document.getElementById('collect-people-val');
+        if (el) el.textContent = collectPeopleCount;
+    }
+
+    function updateCollectCTA() {
+        var btn = document.getElementById('collect-submit-btn');
+        if (!btn) return;
+        var ready = collectAfterFile && collectWeightBucket;
+        btn.disabled = !ready;
+        btn.style.opacity = ready ? '1' : '0.5';
+        btn.style.cursor = ready ? 'pointer' : 'default';
+    }
+
+    async function submitCleanup() {
+        if (!collectAfterFile)     { alert('Añade una foto del resultado.'); return; }
+        if (!collectWeightBucket)  { alert('Selecciona el peso estimado.');  return; }
+        if (!collectReport)        { return; }
+        if (!currentUser)          { alert('Inicia sesión para registrar la limpieza.'); return; }
+
+        var statusEl = document.getElementById('collect-status');
+        if (statusEl) statusEl.innerHTML = '<div class="status-msg loading">⏳ UPLOADING...</div>';
+
+        var submitBtn = document.getElementById('collect-submit-btn');
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+            var FB = window.FB;
+            var reportId = collectReport.id;
+            var uid      = currentUser.uid;
+            var name     = currentUser.displayName || 'Anonymous';
+
+            var filename = 'after_' + (name).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) +
+                '_' + Date.now() + '.jpg';
+            var base = 'reports/after/' + filename.replace('.jpg', '');
+
+            var thumbBlob   = await resizeImage(collectAfterFile, 400,  0.75);
+            var displayBlob = await resizeImage(collectAfterFile, 1600, 0.80);
+
+            var thumbRef   = FB.ref(FB.storage, base + '/thumb.jpg');
+            var displayRef = FB.ref(FB.storage, base + '/display.jpg');
+
+            var [tSnap, dSnap] = await Promise.all([
+                FB.uploadBytes(thumbRef,   thumbBlob),
+                FB.uploadBytes(displayRef, displayBlob)
+            ]);
+            var afterThumbUrl = await FB.getDownloadURL(tSnap.ref);
+            var afterPhotoUrl = await FB.getDownloadURL(dSnap.ref);
+
+            var notes = document.getElementById('collect-notes');
+
+            await FB.addDoc(FB.collection(FB.db, 'cleanups'), {
+                reportId:      reportId,
+                cleanerId:     uid,
+                cleanerName:   name,
+                afterPhotoUrl: afterPhotoUrl,
+                afterThumbUrl: afterThumbUrl,
+                weightBucket:  collectWeightBucket,
+                peopleCount:   collectPeopleCount,
+                materials:     collectMaterials.slice(),
+                notes:         notes ? notes.value : '',
+                cleanedAt:     FB.serverTimestamp()
+            });
+
+            // Update the report document
+            try {
+                await FB.updateDoc(FB.doc(FB.db, 'reports', reportId), {
+                    status:      'cleaned',
+                    cleanerId:   uid,
+                    cleanerName: name,
+                    cleanedAt:   FB.serverTimestamp()
+                });
+            } catch(err) {
+                console.warn('Could not update report doc (seed report?):', err.message);
+            }
+
+            // Update local reports array
+            var localIdx = reports.findIndex(function(x){ return x.id === reportId; });
+            if (localIdx !== -1) {
+                reports[localIdx].status      = 'cleaned';
+                reports[localIdx].cleanerId   = uid;
+                reports[localIdx].cleanerName = name;
+                reports[localIdx].afterPhotoUrl = afterPhotoUrl;
+            }
+            if (collectReport) {
+                collectReport.status      = 'cleaned';
+                collectReport.cleanerName = name;
+            }
+
+            // Show success state
+            document.getElementById('collect-body').innerHTML =
+                '<div class="collect-success">' +
+                '<div class="collect-success-icon">✅</div>' +
+                '<div class="collect-success-title">¡Limpieza registrada!</div>' +
+                '<div class="collect-success-points">+50 puntos</div>' +
+                '</div>';
+
+            // Refresh map, then navigate back after 2s
+            loadReports();
+            setTimeout(function(){ showPanel('panel-map'); }, 2000);
+
+        } catch(err) {
+            var statusEl2 = document.getElementById('collect-status');
+            if (statusEl2) statusEl2.innerHTML = '<div class="status-msg error">❌ ' + escapeHtml(err.message) + '</div>';
+            var submitBtn2 = document.getElementById('collect-submit-btn');
+            if (submitBtn2) {
+                submitBtn2.disabled = false;
+                submitBtn2.style.opacity = '1';
+            }
+        }
     }
 
     // ========== FEED / LIST VIEW ==========
