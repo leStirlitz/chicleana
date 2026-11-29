@@ -1332,7 +1332,22 @@
             (r.status === 'claimed' ? '<div class="timeline-item">🙋 Claimed by ' + escapeHtml(r.cleanerName || '...') + '</div>' : '') +
             (r.status === 'cleaned' ? '<div class="timeline-item">🙋 Claimed by ' + escapeHtml(r.cleanerName || '...') + '</div><div class="timeline-item">✅ Cleaned by ' + escapeHtml(r.cleanerName || '...') + '</div>' : '');
 
-        document.getElementById('detail-cta').onclick = function(){ alert('Próximamente: Reclamar limpieza'); };
+        // CTA: orange only for OPEN (design.md rule). Claimed/cleaned get neutral or no action.
+        var cta = document.getElementById('detail-cta');
+        if (r.status === 'open') {
+            cta.className  = 'btn btn-danger btn-full';
+            cta.textContent = '⟳ CLAIM THIS CLEANUP';
+            cta.style.display = '';
+            cta.onclick = function(){ alert('Próximamente: Reclamar limpieza'); };
+        } else if (r.status === 'claimed') {
+            cta.className  = 'btn btn-ghost btn-full';
+            cta.textContent = '⏳ CLAIMED — CLEANUP IN PROGRESS';
+            cta.style.display = '';
+            cta.onclick = null;
+        } else {
+            // cleaned — no action needed
+            cta.style.display = 'none';
+        }
 
         showPanel('panel-detail');
         // Keep MAP nav item highlighted since detail is a sub-view of map
