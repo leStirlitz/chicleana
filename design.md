@@ -186,6 +186,8 @@ This collection is the dependency for: kg stats, feed activity, meaningful leade
 | Use `cursor: default` on non-interactive elements | Make things look clickable when they aren't |
 | Show GPS coordinates in metadata | Hide coordinates — they confirm the user is in the right place |
 
+> **Exception — Floating Action Button (FAB):** The FAB (`#fab`) uses `border-radius: 50%` (circle). This is a deliberate exception. FABs are universally circular across mobile UI conventions (Material Design, iOS HIG), and the circular shape with teal glow is part of the app's visual identity on the map. All other interactive buttons follow `border-radius: 4px`.
+
 ---
 
 ## Archiving the wireframes
