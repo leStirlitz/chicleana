@@ -119,3 +119,37 @@ Firestore addDoc {thumbUrl, photoUrl, lat, lng, ...}
   "createdAt": "Firestore Timestamp"
 }
 ```
+
+---
+
+## 2026-11-29 — Design direction selected
+
+### Three style guides built (Step 1 of Matt's workflow)
+
+| Branch | Direction | Status |
+|--------|-----------|--------|
+| `feature/redesign-field-ops` | Coastal Field Ops — nautical chart, Space Mono, navy/rust/olive | ✅ saved, parked |
+| `feature/redesign-nature-journal` | Mediterranean Nature Journal — Lora serif, cream/terracotta, warm | ✅ saved, parked |
+| `feature/redesign-surf-outdoor` | Surf / Outdoor Action — dark mode, Barlow Condensed, electric teal | ✅ **chosen** |
+
+### Going with: Surf / Outdoor Action
+
+Working branch: `feature/redesign-surf-outdoor`
+
+Key design decisions:
+- Dark base (`#111518`) — dark map tiles to follow (CartoDB Dark Matter or Stadia Alidade Smooth Dark)
+- Electric teal (`#00C8B4`) — brand, CTAs, cleaned status, glow effects
+- Action orange (`#FF6B1A`) — open/urgent only, not decorative
+- Gold (`#F4C520`) — claimed status, leaderboard ranking
+- Barlow Condensed (900 weight) for display, stats, headings
+- Barlow (body) for all UI text
+- Stats / leaderboard as first-class feature — big numbers, Strava energy
+
+### Next: Step 2 — Wireframes (Matt's workflow)
+Design pages/flows before applying any visual style.
+Questions to answer in wireframes:
+- What pages actually need to exist?
+- What belongs on each page?
+- What is the primary action on each screen?
+- What is the user's journey through the app?
+- What functionality is missing that the wireframes expose?
