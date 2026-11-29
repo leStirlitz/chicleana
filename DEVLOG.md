@@ -153,3 +153,39 @@ Questions to answer in wireframes:
 - What is the primary action on each screen?
 - What is the user's journey through the app?
 - What functionality is missing that the wireframes expose?
+
+---
+
+## 2026-11-29 — Phase 2: Claim & Collect flow
+
+### What was built (`feature/redesign-phase2`)
+
+**`cleanups` Firestore collection** — the data foundation for leaderboard-by-kg, activity feed, and profile stats. Document shape:
+```json
+{
+  "reportId", "cleanerId", "cleanerName",
+  "afterPhotoUrl", "afterThumbUrl",
+  "weightBucket": "small | medium | large",
+  "peopleCount", "materials", "notes", "cleanedAt"
+}
+```
+
+**Claim flow** — CLAIM button on Report Detail now actually works:
+- Updates report to `status: "claimed"` in Firestore
+- Opens the Collect panel
+
+**Collect panel** (`panel-collect`):
+- After-photo (required, resized via `resizeImage()` before upload)
+- Weight picker: 3 card buttons — `< 5kg / 5–50kg / > 50kg`
+- People count stepper
+- Materials confirmation (pre-populated from report)
+- Notes
+- Submit: writes to `cleanups` collection + updates report to `cleaned` + refreshes map
+
+**Title treatment**: CHI(white) CLEAN(teal) A(white) on welcome screen
+
+### Phase 3 to build next
+- Activity Feed (query reports + cleanups sorted by time)
+- Leaderboard by kg (aggregate cleanups.weightBucket per user)
+- Profile: My Cleanups tab + kg removed stat
+- Weekly community summary
